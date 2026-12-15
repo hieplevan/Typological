@@ -108,12 +108,14 @@ if not IS_KAGGLE:
         shutil.rmtree(_tmp_fl, ignore_errors=True)
         print("Colab Online: Đã giải nén FLORES-200+ vào", _fl_target)
     # 2) SIB-200 & Belebele
+    import huggingface_hub.constants as _hfc
+    _hfc.HF_HUB_OFFLINE = False
     from huggingface_hub import snapshot_download
     if not glob.glob(os.path.join(_DL_DATA, "sib200", "*.json")):
         print("Colab Online: Đang tải Davlan/sib200...")
         os.makedirs(os.path.join(_DL_DATA, "sib200"), exist_ok=True)
         _stmp = "./_tmp_sib200"
-        snapshot_download(repo_id="Davlan/sib200", repo_type="dataset", local_dir=_stmp, allow_patterns=["data/*/test.tsv"])
+        snapshot_download(repo_id="Davlan/sib200", repo_type="dataset", local_dir=_stmp, allow_patterns=["data/*/test.tsv"], local_files_only=False)
         for _tp in glob.glob(os.path.join(_stmp, "data", "*", "test.tsv")):
             _fc = os.path.basename(os.path.dirname(_tp))
             pd.read_csv(_tp, sep="\t").to_json(os.path.join(_DL_DATA, "sib200", f"{_fc}.json"), orient="records", lines=True, force_ascii=False)
@@ -122,7 +124,7 @@ if not IS_KAGGLE:
         print("Colab Online: Đang tải facebook/belebele...")
         os.makedirs(os.path.join(_DL_DATA, "belebele"), exist_ok=True)
         _btmp = "./_tmp_belebele"
-        snapshot_download(repo_id="facebook/belebele", repo_type="dataset", local_dir=_btmp, allow_patterns=["data/*.jsonl"])
+        snapshot_download(repo_id="facebook/belebele", repo_type="dataset", local_dir=_btmp, allow_patterns=["data/*.jsonl"], local_files_only=False)
         for _jp in glob.glob(os.path.join(_btmp, "data", "*.jsonl")):
             shutil.copy2(_jp, os.path.join(_DL_DATA, "belebele", os.path.basename(_jp)))
         shutil.rmtree(_btmp, ignore_errors=True)
