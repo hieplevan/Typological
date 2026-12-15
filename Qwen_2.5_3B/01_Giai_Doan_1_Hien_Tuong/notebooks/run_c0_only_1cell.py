@@ -1,11 +1,28 @@
 # === PHẦN 1 ===
-# 1. KHỞI TẠO CHẾ ĐỘ OFFLINE 100% (KAGGLE RTX 6000 · INPUT ĐÃ ADD SẴN)
-import os, re, sys, glob, json, math, time, zlib, base64, zipfile, tarfile, warnings, subprocess
+# 1. KHỞI TẠO TỰ ĐỘNG (KAGGLE OFFLINE HOẶC GOOGLE COLAB A100 ONLINE TỰ TẢI FULL DATA + MODEL + 31 LORA)
+import os, re, sys, glob, json, math, time, zlib, base64, zipfile, tarfile, shutil, warnings, subprocess
 from collections import Counter
 
-os.environ["HF_HUB_OFFLINE"] = "1"
-os.environ["TRANSFORMERS_OFFLINE"] = "1"
-os.environ["HF_DATASETS_OFFLINE"] = "1"
+IS_KAGGLE = os.path.isdir("/kaggle/input")
+IS_COLAB  = os.path.isdir("/content") and not IS_KAGGLE
+
+if IS_KAGGLE:
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    os.environ["TRANSFORMERS_OFFLINE"] = "1"
+    os.environ["HF_DATASETS_OFFLINE"] = "1"
+else:
+    os.environ["HF_HUB_OFFLINE"] = "0"
+    os.environ["TRANSFORMERS_OFFLINE"] = "0"
+    os.environ["HF_DATASETS_OFFLINE"] = "0"
+    if IS_COLAB:
+        try:
+            from google.colab import drive
+            if not os.path.isdir("/content/drive/MyDrive"):
+                drive.mount("/content/drive")
+        except Exception:
+            pass
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "lang2vec", "kagglehub", "safetensors", "transformers", "accelerate", "scipy", "tqdm", "pandas", "matplotlib"], check=False)
+
 os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "max_split_size_mb:128,expandable_segments:True"
 warnings.filterwarnings("ignore")
 
@@ -60,6 +77,76 @@ ALL_ADAPTERS_31 = sorted([k for k in URIEL_43_DISTANCES.keys() if k in {
     "arb","cmn","deu","ell","eng","est","eus","hin","ind","isl","ita","jpn","rus","spa","srp","tur","vie",
     "grn","hat","ilo","jav","mhr","mri","cdo","xmf","mya","que","swh","tam","tha","tuk"
 }])
+
+
+# TỰ ĐỘNG TẢI DỮ LIỆU & 31 ADAPTER NẾU ĐANG CHẠY ONLINE TRÊN GOOGLE COLAB A100
+if not IS_KAGGLE:
+    _DL_DATA = "./offline_bundle_c0/datasets"
+    os.makedirs(_DL_DATA, exist_ok=True)
+    # 1) FLORES-200+
+    if not os.path.isdir(os.path.join(_DL_DATA, "flores200", "devtest")):
+        import urllib.request
+        _tgz = os.path.join(_DL_DATA, "flores200_dataset.tar.gz")
+        if not os.path.isfile(_tgz):
+            print("Colab Online: Đang tải flores200_dataset.tar.gz...")
+            urllib.request.urlretrieve("https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz", _tgz)
+        with tarfile.open(_tgz, "r:gz") as _tf:
+            _tf.extractall(_DL_DATA)
+        for _r, _ds, _ in os.walk(_DL_DATA):
+            if os.path.isdir(os.path.join(_r, "devtest")) and os.path.basename(_r) != "flores200":
+                os.rename(_r, os.path.join(_DL_DATA, "flores200"))
+                break
+    # 2) SIB-200 & Belebele
+    from huggingface_hub import snapshot_download
+    if not os.path.isdir(os.path.join(_DL_DATA, "sib200")):
+        print("Colab Online: Đang tải Davlan/sib200...")
+        os.makedirs(os.path.join(_DL_DATA, "sib200"), exist_ok=True)
+        _stmp = "./_tmp_sib200"
+        snapshot_download(repo_id="Davlan/sib200", repo_type="dataset", local_dir=_stmp, allow_patterns=["data/*/test.tsv"])
+        for _tp in glob.glob(os.path.join(_stmp, "data", "*", "test.tsv")):
+            _fc = os.path.basename(os.path.dirname(_tp))
+            pd.read_csv(_tp, sep="\t").to_json(os.path.join(_DL_DATA, "sib200", f"{_fc}.json"), orient="records", lines=True, force_ascii=False)
+        shutil.rmtree(_stmp, ignore_errors=True)
+    if not os.path.isdir(os.path.join(_DL_DATA, "belebele")):
+        print("Colab Online: Đang tải facebook/belebele...")
+        os.makedirs(os.path.join(_DL_DATA, "belebele"), exist_ok=True)
+        _btmp = "./_tmp_belebele"
+        snapshot_download(repo_id="facebook/belebele", repo_type="dataset", local_dir=_btmp, allow_patterns=["data/*.jsonl"])
+        for _jp in glob.glob(os.path.join(_btmp, "data", "*.jsonl")):
+            shutil.copy2(_jp, os.path.join(_DL_DATA, "belebele", os.path.basename(_jp)))
+        shutil.rmtree(_btmp, ignore_errors=True)
+    # 3) URIEL batch (uriel_flores_all.json)
+    if not os.path.isfile(os.path.join(_DL_DATA, "uriel_flores_all.json")):
+        import lang2vec.lang2vec as l2v
+        from scipy.spatial.distance import cosine as cosine_dist
+        _ALL31 = sorted(["arb","cmn","deu","ell","eng","est","eus","hin","ind","isl","ita","jpn","rus","spa","srp","tur","vie","grn","hat","ilo","jav","mhr","mri","cdo","xmf","mya","que","swh","tam","tha","tuk"])
+        _F2I = {"quy_Latn":"que","zho_Hans":"cmn","zho_Hant":"cmn","pes_Arab":"pes","arb_Arab":"arb","lvs_Latn":"lav","azj_Latn":"aze","uzn_Latn":"uzb","khk_Cyrl":"mon","npi_Deva":"nep","ory_Orya":"ori","plt_Latn":"mlg","swh_Latn":"swh","zsm_Latn":"ind"}
+        _fisos = [_F2I.get(os.path.basename(_p).replace(".devtest",""), os.path.basename(_p).replace(".devtest","").split("_")[0]) for _p in glob.glob(os.path.join(_DL_DATA, "flores200", "devtest", "*.devtest"))]
+        _avail = set(l2v.available_uriel_languages())
+        _aisos = sorted(set(_fisos + _ALL31) & _avail)
+        _uall = l2v.get_features(_aisos, "syntax_knn+phonology_knn+inventory_knn", header=False)
+        _fall = l2v.get_features(_aisos, "fam", header=False)
+        _u31 = {k: np.array(_uall[k], dtype=np.float64) for k in _ALL31 if k in _uall}
+        _f31 = {k: np.array(_fall[k], dtype=np.float64) for k in _ALL31 if k in _fall}
+        _do, _fo = {}, {}
+        for _iso in _aisos:
+            _uv = np.array(_uall.get(_iso, [0]), dtype=np.float64)
+            _fv = np.array(_fall.get(_iso, [0]), dtype=np.float64)
+            if not np.any(_uv != 0): continue
+            _do[_iso] = {d: round(float(np.clip(cosine_dist(_uv, _u31[d]), 0.0, 1.0)), 4) for d in _u31}
+            _fo[_iso] = [d for d in _f31 if np.any(_fv != 0) and np.dot(_fv, _f31[d]) > 0.5]
+        with open(os.path.join(_DL_DATA, "uriel_flores_all.json"), "w", encoding="utf-8") as _f:
+            json.dump({"adapters_31": _ALL31, "dists": _do, "fams": _fo}, _f)
+        print(f"Colab Online: Đã tạo uriel_flores_all.json ({len(_do)} ngôn ngữ)!")
+    # 4) 31 LoRA adapters từ Kaggle public dataset (kagglehub)
+    if not os.path.isdir("./tipa_qwen25_3b_adapters"):
+        try:
+            import kagglehub
+            _ap = kagglehub.dataset_download("iamtrunghieu/tipa-qwen25-3b-adapters")
+            os.symlink(_ap, "./tipa_qwen25_3b_adapters")
+            print("Colab Online: Đã tải 31 LoRA adapters ->", _ap)
+        except Exception as _e:
+            print("Lưu ý tải adapter:", _e)
 
 # Định tuyến dữ liệu & tải FLORES-200+ nếu chưa có
 SEARCH_DATA_DIRS = [
@@ -208,17 +295,20 @@ if not MODEL_DIR:
                 MODEL_DIR = r; break
         if MODEL_DIR: break
 if not MODEL_DIR:
-    raise FileNotFoundError("Không tìm thấy Qwen2.5-3B trong /kaggle/input!")
-model_source = MODEL_DIR
+    if IS_KAGGLE:
+        raise FileNotFoundError("Không tìm thấy Qwen2.5-3B trong /kaggle/input!")
+    model_source = BASE_MODEL_ID  # Colab Online tự tải từ HuggingFace
+else:
+    model_source = MODEL_DIR
 print("Loading model from:", model_source)
 
-tokenizer = AutoTokenizer.from_pretrained(model_source, local_files_only=True)
+tokenizer = AutoTokenizer.from_pretrained(model_source, local_files_only=IS_KAGGLE)
 if tokenizer.pad_token is None: tokenizer.pad_token = tokenizer.eos_token
 tokenizer.padding_side = "right"
 
 base_model = AutoModelForCausalLM.from_pretrained(
     model_source, torch_dtype=TORCH_DTYPE, attn_implementation="sdpa",
-    device_map={"": "cuda:0"}, local_files_only=True
+    device_map={"": "cuda:0"}, local_files_only=IS_KAGGLE
 )
 base_model.eval()
 
