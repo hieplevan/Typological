@@ -84,21 +84,28 @@ if not IS_KAGGLE:
     _DL_DATA = "./offline_bundle_c0/datasets"
     os.makedirs(_DL_DATA, exist_ok=True)
     # 1) FLORES-200+
-    if not os.path.isdir(os.path.join(_DL_DATA, "flores200", "devtest")):
+    _fl_target = os.path.join(_DL_DATA, "flores200")
+    if not glob.glob(os.path.join(_fl_target, "devtest", "*.devtest")):
         import urllib.request
         _tgz = os.path.join(_DL_DATA, "flores200_dataset.tar.gz")
         if not os.path.isfile(_tgz):
             print("Colab Online: Đang tải flores200_dataset.tar.gz...")
             urllib.request.urlretrieve("https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz", _tgz)
+        _tmp_fl = os.path.join(_DL_DATA, "_tmp_flores")
+        os.makedirs(_tmp_fl, exist_ok=True)
         with tarfile.open(_tgz, "r:gz") as _tf:
-            _tf.extractall(_DL_DATA)
-        for _r, _ds, _ in os.walk(_DL_DATA):
-            if os.path.isdir(os.path.join(_r, "devtest")) and os.path.basename(_r) != "flores200":
-                os.rename(_r, os.path.join(_DL_DATA, "flores200"))
+            _tf.extractall(_tmp_fl)
+        for _r, _ds, _ in os.walk(_tmp_fl):
+            if glob.glob(os.path.join(_r, "devtest", "*.devtest")):
+                if os.path.isdir(_fl_target):
+                    shutil.rmtree(_fl_target, ignore_errors=True)
+                shutil.move(_r, _fl_target)
                 break
+        shutil.rmtree(_tmp_fl, ignore_errors=True)
+        print("Colab Online: Đã giải nén FLORES-200+ vào", _fl_target)
     # 2) SIB-200 & Belebele
     from huggingface_hub import snapshot_download
-    if not os.path.isdir(os.path.join(_DL_DATA, "sib200")):
+    if not glob.glob(os.path.join(_DL_DATA, "sib200", "*.json")):
         print("Colab Online: Đang tải Davlan/sib200...")
         os.makedirs(os.path.join(_DL_DATA, "sib200"), exist_ok=True)
         _stmp = "./_tmp_sib200"
@@ -107,7 +114,7 @@ if not IS_KAGGLE:
             _fc = os.path.basename(os.path.dirname(_tp))
             pd.read_csv(_tp, sep="\t").to_json(os.path.join(_DL_DATA, "sib200", f"{_fc}.json"), orient="records", lines=True, force_ascii=False)
         shutil.rmtree(_stmp, ignore_errors=True)
-    if not os.path.isdir(os.path.join(_DL_DATA, "belebele")):
+    if not glob.glob(os.path.join(_DL_DATA, "belebele", "*.jsonl")):
         print("Colab Online: Đang tải facebook/belebele...")
         os.makedirs(os.path.join(_DL_DATA, "belebele"), exist_ok=True)
         _btmp = "./_tmp_belebele"
