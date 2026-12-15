@@ -1,10 +1,14 @@
 # === PHẦN 1 ===
-# 1. KHỞI TẠO TỰ ĐỘNG (KAGGLE OFFLINE HOẶC GOOGLE COLAB A100 ONLINE TỰ TẢI FULL DATA + MODEL + 31 LORA)
+# CHỌN CHẾ ĐỘ CHẠY:
+# - "COLAB_ONLINE": Chạy trên Google Colab A100 (tự tải toàn bộ Data + Model + 31 LoRA từ mạng)
+# - "KAGGLE_OFFLINE": Chạy trên Kaggle RTX 6000 (đọc từ /kaggle/input đã add sẵn, Offline 100%)
+RUN_MODE = "COLAB_ONLINE"
+
 import os, re, sys, glob, json, math, time, zlib, base64, zipfile, tarfile, shutil, warnings, subprocess
 from collections import Counter
 
-IS_COLAB  = os.path.isdir("/content")
-IS_KAGGLE = os.path.isdir("/kaggle/input") and (not IS_COLAB) and any(os.scandir("/kaggle/input"))
+IS_KAGGLE = (RUN_MODE == "KAGGLE_OFFLINE")
+IS_COLAB  = (RUN_MODE == "COLAB_ONLINE")
 
 if IS_KAGGLE:
     os.environ["HF_HUB_OFFLINE"] = "1"
