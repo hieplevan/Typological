@@ -3,8 +3,8 @@
 import os, re, sys, glob, json, math, time, zlib, base64, zipfile, tarfile, shutil, warnings, subprocess
 from collections import Counter
 
-IS_KAGGLE = os.path.isdir("/kaggle/input")
-IS_COLAB  = os.path.isdir("/content") and not IS_KAGGLE
+IS_COLAB  = os.path.isdir("/content")
+IS_KAGGLE = os.path.isdir("/kaggle/input") and (not IS_COLAB) and any(os.scandir("/kaggle/input"))
 
 if IS_KAGGLE:
     os.environ["HF_HUB_OFFLINE"] = "1"
@@ -197,7 +197,7 @@ if not FLORES_ROOT:
         if FLORES_ROOT: break
 
 if not FLORES_ROOT:
-    raise FileNotFoundError("Không tìm thấy FLORES-200!")
+    raise FileNotFoundError(f"Không tìm thấy FLORES-200! IS_COLAB={IS_COLAB}, IS_KAGGLE={IS_KAGGLE}, cwd={os.getcwd()}")
 print("FLORES_ROOT:", FLORES_ROOT)
 
 # Quét TẤT CẢ ngôn ngữ có trong FLORES-200+ devtest
