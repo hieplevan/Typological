@@ -1,0 +1,9 @@
+~$*.xlsx
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+extracted_adapters/
+flores200_extracted/
+offline_bundle*/
+.DS_Store
+Thumbs.db
