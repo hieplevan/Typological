@@ -1,0 +1,5 @@
+Tieu_chi,So_sanh,Mean,CI90_Low,CI90_High,Dat_TOST_002
+Tiêu chí 1 (N=161),TIPA(17) - Base,-0.01774,-0.02212,-0.01316,False
+Tiêu chí 1 (N=161),TIPA(17) - Uniform(17),0.00466,0.00263,0.00671,True
+Tiêu chí 1 (N=161),TIPA(17) - Random5(17),-0.00397,-0.00592,-0.00205,True
+"Tiêu chí 3: Có họ gần, 0% trùng train (N=139)",TIPA(31) - Uniform(31),0.0154,0.01004,0.0206,False
