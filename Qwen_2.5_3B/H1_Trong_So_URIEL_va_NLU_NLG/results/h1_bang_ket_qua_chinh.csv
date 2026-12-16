@@ -1,0 +1,13 @@
+Nhóm ngôn ngữ,Cách chia trọng số,Dựa vào thông tin gì?,Khớp thứ hạng với w* (ρ),Chọn trúng nguồn tốt nhất (%),Điểm BPC thực tế (↓),BPC Mức Tốt Nhất Thực Tế (w*),Độ hụt BPC (so với w*),Wilcoxon p (vs w*)
+Toàn bộ 160 tiếng,1. Theo Ngữ pháp URIEL (TIPA),Bảng ngữ pháp & âm vị,0.083,23.1,2.1517,2.8039,-0.6522,0.0
+Toàn bộ 160 tiếng,2. Theo Trùng từ vựng BPE,Tỷ lệ trùng subword,0.125,24.4,2.1618,2.8039,-0.6421,0.0
+Toàn bộ 160 tiếng,3. Chia đều 17 nguồn (Uniform),Không dùng thông tin,0.0,5.9,2.147,2.8039,-0.6569,0.0
+Toàn bộ 160 tiếng,4. Chọn bừa 5 nguồn (Random-5),Ngẫu nhiên,0.014,5.9,2.1568,2.8039,-0.6471,0.0
+106 tiếng Cùng chữ (Latn/Cyrl),1. Theo Ngữ pháp URIEL (TIPA),Bảng ngữ pháp & âm vị,0.088,20.8,2.5855,2.7805,-0.195,0.0
+106 tiếng Cùng chữ (Latn/Cyrl),2. Theo Trùng từ vựng BPE,Tỷ lệ trùng subword,0.157,21.7,2.598,2.7805,-0.1825,0.0
+106 tiếng Cùng chữ (Latn/Cyrl),3. Chia đều 17 nguồn (Uniform),Không dùng thông tin,0.0,5.9,2.5824,2.7805,-0.1982,0.0
+106 tiếng Cùng chữ (Latn/Cyrl),4. Chọn bừa 5 nguồn (Random-5),Ngẫu nhiên,-0.008,5.9,2.5936,2.7805,-0.187,0.0
+54 tiếng Khác chữ,1. Theo Ngữ pháp URIEL (TIPA),Bảng ngữ pháp & âm vị,0.072,27.8,1.3001,2.8498,-1.5496,0.0
+54 tiếng Khác chữ,2. Theo Trùng từ vựng BPE,Tỷ lệ trùng subword,0.063,29.6,1.3056,2.8498,-1.5442,0.0
+54 tiếng Khác chữ,3. Chia đều 17 nguồn (Uniform),Không dùng thông tin,0.0,5.9,1.2923,2.8498,-1.5575,0.0
+54 tiếng Khác chữ,4. Chọn bừa 5 nguồn (Random-5),Ngẫu nhiên,0.058,5.9,1.2995,2.8498,-1.5503,0.0

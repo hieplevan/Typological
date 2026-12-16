@@ -1,0 +1,12 @@
+Target_Lang,Lang_Name,Script,BPC_Base,BPC_Dedicated_LoRA,BPC_Mix_50_Oracle_50_TIPA,Retained_Benefit_Ratio_f050
+grn,Guarani,Latn,3.64084,1.93888,2.32978,0.7703
+hat,Haitian Creole,Latn,2.96198,2.06567,2.28345,0.757
+ilo,Ilocano,Latn,2.79433,1.71585,1.91857,0.812
+jav,Javanese,Latn,2.69699,1.62459,1.91617,0.7281
+mri,Maori,Latn,2.05337,1.89024,1.86161,1.1755
+mya,Myanmar (Burmese),Mymr,0.72705,0.61694,0.6486,0.7125
+que,Quechua,Latn,3.22663,2.24166,2.42583,0.813
+swh,Swahili,Latn,2.37249,1.66461,1.87786,0.6988
+tam,Tamil,Taml,0.69289,0.61909,0.63813,0.742
+tha,Thai,Thai,0.47383,0.46745,0.46473,1.4272
+tuk,Turkmen,Latn,3.32029,1.74126,2.10606,0.769
