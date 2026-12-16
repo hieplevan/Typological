@@ -1,0 +1,4 @@
+Nhom_Cap,SVD_Angle_Deg,SDR_DeltaW,URIEL_Mean,Mantel_SVD_rho,Mantel_SVD_p,Mantel_SDR_rho,Mantel_SDR_p,Near_vs_Far_p
+20 cặp gần URIEL nhất,81.33,0.4812,0.1773,,,,,
+20 cặp xa URIEL nhất,81.63,0.4818,0.4296,,,,,
+Toàn bộ 136 cặp (Mantel),81.36,0.4803,0.3072,0.1762,0.1354,0.1026,0.5132,0.4902
