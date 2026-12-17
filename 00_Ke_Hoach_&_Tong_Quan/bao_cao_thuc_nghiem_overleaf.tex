@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{geometry}
+\geometry{margin=2.2cm}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{float}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue,
+    citecolor=blue
+}
+
+\title{\textbf{BÁO CÁO THỰC NGHIỆM:}\\
+\large Khoảng Cách Loại Hình Ngôn Ngữ (URIEL) Là Tiên Nghiệm Sai Để Gộp LoRA Trên Decoder\\
+(\textit{Typological Proximity Is the Wrong Merging Prior})}
+\author{Nhóm nghiên cứu Typological LoRA Merging}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Báo cáo này tổng hợp toàn bộ kết quả thực nghiệm quy mô lớn trên mô hình \texttt{Qwen/Qwen2.5-3B} với $31$ bộ LoRA nguồn/oracle ($r=16, \alpha=32$) và tập đánh giá \texttt{FLORES-200+} ($160$--$161$ ngôn ngữ $\times 1.012$ câu, loại sạch $100\%$ ngôn ngữ trùng tập huấn luyện khi kiểm định). Kết quả thực nghiệm hiện có khẳng định mạnh mẽ luận điểm trung tâm (\textbf{C0}): gộp LoRA theo khoảng cách ngữ pháp \texttt{URIEL} (\textbf{TIPA}) không mang lại lợi ích so với chia đều ngây thơ (\textbf{Uniform}), thậm chí gây hại ở nhóm khác hệ chữ viết và làm giảm chất lượng dịch thuật có ý nghĩa thống kê. Phân tích cơ chế (\textbf{H1, H3, H4, H5, H7}) cho thấy: phép cộng tuyến tính không hỏng sẵn (giữ $85{,}5\%$ lợi ích khi có mặt đúng nguồn), nhưng \texttt{URIEL} chọn trượt $76{,}9\%$ nguồn tốt nhất (\textbf{H1}), hoàn toàn ``mù'' trước góc lệch không gian con trọng số $\Delta W$ (\textbf{H3}), làm đứt gãy biểu diễn ở $6$ tầng cuối lúc tự sinh câu trên $100\%$ ngôn ngữ (\textbf{H4}), và thực chất bị chi phối bởi hệ chữ viết cùng độ trùng mảnh từ vựng BPE (\textbf{H5, H7}).
+\end{abstract}
+
+\section{Thiết lập thực nghiệm tổng quát}
+\begin{itemize}
+    \item \textbf{Mô hình nền:} \texttt{Qwen/Qwen2.5-3B} ($36$ tầng Decoder, $151.936$ token BPE, suy luận \texttt{bfloat16} offline $100\%$).
+    \item \textbf{Bộ LoRA:} $31$ bộ LoRA huấn luyện trên Wikipedia/MADLAD ($r=16, \alpha=32$, seed $42$), trong đó $17$ ngôn ngữ giàu tài nguyên làm \textit{pool nguồn chuẩn} (\texttt{DONOR\_POOL\_17}) và $14$ ngôn ngữ còn lại dùng cho kiểm định \textit{Oracle-in-the-mix} và mở rộng \textit{Tiêu chí 3}.
+    \item \textbf{Dữ liệu đánh giá:} Toàn bộ \texttt{FLORES-200+} ($160$--$161$ ngôn ngữ đích không trùng tập nguồn, $1.012$ câu \texttt{devtest} cho BPC/NLG và $997$ câu \texttt{dev} cho CKA) cùng $17$ ngôn ngữ văn bản dài \texttt{NTREX-128}.
+    \item \textbf{Lưu ý phạm vi:} Báo cáo chỉ ghi nhận các phần đã có dữ liệu thực nghiệm hoàn chỉnh trên đĩa (\textbf{GĐ1 Test 1, TC1, TC3, H1, H3, H4, H5, H7}). Các phần đang tiếp tục chạy (\textbf{GĐ1.TC2 Bake-off, GĐ1.2 NLU, GĐ1.3 C0 MT, H6}) được ghi chú là \textit{Chưa có kết quả}. Giả thuyết \textbf{H2} (xung đột hướng ngược chiều trên \texttt{down\_proj}) đã bị bác bỏ bởi thực nghiệm ($87{,}08^\circ, p=0{,}999$) nên được loại khỏi chuỗi nguyên nhân chính.
+\end{itemize}
+
+\section{Giai đoạn 1 (C0): Chứng minh hiện tượng trên 161 ngôn ngữ}
+\subsection{Tác dụng \& Cách chạy}
+Kiểm định xem ở quy mô $161$ ngôn ngữ ($0\%$ lộ đáp án), cách chia trọng số theo khoảng cách ngữ pháp \texttt{URIEL} (\texttt{TIPA}) có cải thiện độ khớp phân phối ngôn ngữ (\textbf{BPC}, càng thấp càng tốt) so với mô hình gốc (\texttt{Base}), ghép 1 nguồn gần nhất (\texttt{Single}), chia đều $17$ nguồn (\texttt{Uniform}) và chọn ngẫu nhiên $5$ nguồn (\texttt{Random-5}) hay không.
+
+\subsection{Kết quả Test 1, Tiêu chí 1 \& Tiêu chí 3}
+\begin{table}[H]
+\centering
+\caption{Kết quả BPC ($\downarrow$) trên FLORES-200+ ($N=161$) và NTREX-128 ($N=17$).}
+\label{tab:c0_test1}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Bài kiểm tra \& Nhóm} & \textbf{Số tiếng} & \textbf{Base} & \textbf{Single} & \textbf{Uniform} & \textbf{Random-5} & \textbf{TIPA} \\
+\midrule
+FLORES-200+ (Toàn bộ) & $161$ & $2{,}1692$ & $2{,}2624$ & $\mathbf{2{,}1468}$ & $2{,}1554$ & $2{,}1514$ \\
+FLORES — Cùng chữ (\texttt{Latn/Cyrl}) & $107$ & $2{,}6147$ & $2{,}6929$ & $\mathbf{2{,}5780}$ & $2{,}5884$ & $2{,}5811$ \\
+FLORES — Khác chữ & $54$ & $\mathbf{1{,}2864}$ & $1{,}4094$ & $1{,}2923$ & $1{,}2974$ & $1{,}3001$ \\
+NTREX-128 (Văn bản dài) & $17$ & $\mathbf{1{,}4574}$ & $1{,}5793$ & $1{,}4612$ & --- & $1{,}4688$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{Tiêu chí 1 (TOST $\pm 0{,}02$ BPC, $N=161$):} Chênh lệch $\text{TIPA}(17) - \text{Uniform}(17) = +0{,}00466$ ($90\%$ CI $[+0{,}00263, +0{,}00671]$) và $\text{TIPA}(17) - \text{Random5}(17) = -0{,}00397$ ($90\%$ CI $[-0{,}00592, -0{,}00205]$). \textbf{Kết luận:} \texttt{TIPA} không thắng nổi chia đều \texttt{Uniform}.
+    \item \textbf{Tiêu chí 3 (Pool 31 có họ hàng gần, $0\%$ trùng train, $N=139$):} $\text{Uniform}(31) = 2{,}1359$ so với $\text{TIPA}(31) = 2{,}1514$, chênh lệch $+0{,}01540$ ($90\%$ CI $[+0{,}01004, +0{,}02060]$, vượt biên $0{,}02$). \textbf{Kết luận:} Ngay cả khi có sẵn nguồn họ hàng gần trong pool, \texttt{TIPA} vẫn thua đậm chia đều.
+    \item \textbf{Tiêu chí 2 (Bake-off), Test 2 (NLU) \& Test 3 (C0 MT):} \textit{Chưa có kết quả.}
+\end{itemize}
+
+\section{Giải mã nguyên nhân: Các giả thuyết H1, H3, H4, H5, H7}
+
+\subsection{H1: Phép cộng tuyến tính không hỏng sẵn; URIEL chọn sai nguồn \& làm tụt dịch thuật}
+\begin{itemize}
+    \item \textbf{Kiểm tra tuyến tính (\textit{Oracle-in-the-mix}, $11$ ngôn ngữ):} Khi pha $50\%$ LoRA đúng (\textit{Oracle}) + $50\%$ \texttt{TIPA}, mô hình vẫn giữ trung bình $\mathbf{85{,}50\%}$ lợi ích giảm BPC ($79{,}78\%$ trên $10$ tiếng có biên độ $\ge 0{,}05$). Phép cộng tuyến tính không bị hỏng sẵn.
+    \item \textbf{Sai lệch xếp hạng so với $w^*$ ($N=160$):} Độ khớp thứ hạng của \texttt{URIEL} với trọng số tối ưu $w^*$ gần như bằng $0$ ($\rho = 0{,}083$, $\text{Hit@1} = 23{,}1\%$ — chọn trượt $76{,}9\%$ nguồn tốt nhất thực tế), thấp hơn cả độ trùng từ vựng BPE ($\rho = 0{,}125$, $\text{Hit@1} = 24{,}4\%$). Điểm BPC tổng thể: $\text{Uniform} (2{,}1470) < \text{URIEL} (2{,}1517) < \text{Random-5} (2{,}1568) < \text{BPE} (2{,}1618) < \text{Base} (2{,}1694)$.\footnote{Riêng cột đối chiếu $BPC\_w^*$ trên thang byte UTF-8 đang chờ chấm lại một lượt forward.}
+    \item \textbf{H1.3 — Dịch 2 chiều 3-shot full FLORES ($N=160$, $1.012$ câu/tiếng):} Khi lọc riêng nhóm không chạm đáy ($\text{Base En}\to\text{Tgt} \ge 18$, gồm $64$ ngôn ngữ):
+    \begin{itemize}
+        \item Chiều \textbf{Anh $\to$ Đích (Tự sinh):} $\text{Base} = 34{,}703 > \text{TIPA} = 34{,}332 > \text{Uniform} = 34{,}190$. \texttt{TIPA} làm tụt điểm dịch ở $46/64$ ngôn ngữ (Wilcoxon $p = 0{,}00038$) và không khác gì \texttt{Uniform} ($p = 0{,}987$).
+        \item Chiều \textbf{Đích $\to$ Anh:} $\text{Base} = 46{,}618 > \text{Uniform} = 46{,}204 > \text{TIPA} = 46{,}097$. \texttt{TIPA} làm tụt điểm ở $57/64$ ngôn ngữ ($p = 5{,}67 \times 10^{-10}$).
+    \end{itemize}
+\end{itemize}
+
+\subsection{H3: URIEL hoàn toàn mù trước hình học không gian con SVD và triệt tiêu $\Delta W$}
+Phân rã SVD toàn bộ ma trận trọng số $\Delta W = B \cdot A$ ($36$ tầng $\times 7$ loại module) cho $136$ cặp từ $17$ LoRA nguồn:
+
+\begin{table}[H]
+\centering
+\caption{Góc lệch không gian SVD và độ suy giảm năng lượng SDR ($\Delta W$) theo khoảng cách URIEL.}
+\label{tab:h3}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Nhóm cặp nguồn} & \textbf{URIEL TB} & \textbf{Góc SVD ($^\circ$)} & \textbf{SDR ($\Delta W$)} & \textbf{Kiểm định thống kê} \\
+\midrule
+$20$ cặp gần URIEL nhất & $0{,}1773$ & $81{,}33^\circ$ & $0{,}4812$ & --- \\
+$20$ cặp xa URIEL nhất & $0{,}4296$ & $81{,}63^\circ$ & $0{,}4818$ & Near vs Far: $p = 0{,}4902$ \\
+\textbf{Toàn bộ $136$ cặp (Mantel)} & $0{,}3072$ & $81{,}36^\circ$ & $0{,}4803$ & SVD $p = 0{,}1354$ \;|\; SDR $p = 0{,}5132$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Kết luận:} Gần hay xa \texttt{URIEL} đều lệch góc không gian con $\sim 81{,}4^\circ$ và hụt năng lượng $\sim 48\%$ như nhau ($p = 0{,}4902$). Khoảng cách ngữ pháp \texttt{URIEL} hoàn toàn không dự đoán được sự tương thích trong không gian trọng số LoRA.
+
+\subsection{H4: Đứt gãy biểu diễn CKA ở 6 tầng cuối lúc Tự Sinh ($N=160$)}
+\begin{table}[H]
+\centering
+\caption{Linear CKA (Base vs TIPA) trên $160$ ngôn ngữ $\times 997$ câu và đối chứng dải tầng.}
+\label{tab:h4}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Dải tầng (H4.1)} & \textbf{CKA Đọc} & \textbf{CKA Dịch $\to$ Anh} & \textbf{CKA Tự Sinh $\to$ Đích} & \textbf{Độ sụt (Sinh $-$ Đọc)} \\
+\midrule
+$30$ tầng đầu ($L0$--$L29$) & $0{,}9977$ & $0{,}9573$ & $0{,}8655$ & $-0{,}1322$ \\
+$6$ tầng cuối ($L30$--$L35$) & $\mathbf{0{,}9124}$ & $\mathbf{0{,}9246}$ & $\mathbf{0{,}5033}$ & $\mathbf{-0{,}4091}$ ($160/160$ tiếng, $p=5{,}24\times 10^{-28}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+    \item Biểu diễn lúc \textbf{Tự Sinh} sụp xuống $0{,}5033$ ở $6$ tầng cuối trên \textbf{$100\%$ ($160/160$) ngôn ngữ} (cả Cùng chữ $0{,}5070$ lẫn Khác chữ $0{,}4977$).
+    \item \textbf{Đối chứng dải tầng (H4.2, $N=160$):} Giữ nguyên \texttt{Base} ở $6$ tầng cuối (\texttt{keep30}) giảm BPC từ $2{,}1517$ xuống $2{,}1487$ (tốt hơn ở $81/160$ tiếng, $p = 0{,}0115$); chỉ gộp $12$ tầng đầu (\texttt{b0\_11}) giảm tiếp xuống $\mathbf{2{,}1456}$ ($91/160$ tiếng, $p = 0{,}00089$). Tuy nhiên $\text{Uniform keep30} = 2{,}1482$ vẫn ngang $\text{TIPA keep30}$ ($p = 0{,}114$).
+\end{itemize}
+
+\subsection{H5: Rào cản hệ chữ viết \& BPE overlap ($N=161$ và $12$ tiếng Ấn Độ)}
+\begin{itemize}
+    \item \textbf{H5.1 (Hồi quy HC3 trên $161$ ngôn ngữ, $R^2 = 50{,}09\%$):} Nhóm Cùng chữ ($107$ tiếng) có độ trùng BPE $58{,}38\%$ và cải thiện BPC ($\text{TIPA}-\text{Base} = -0{,}0336$), còn nhóm Khác chữ ($54$ tiếng) chỉ trùng BPE $17{,}69\%$ và bị hại ($+0{,}0136$). Trong mô hình đa biến, \texttt{is\_latin} ($\beta = -0{,}01242, p < 10^{-5}$) và \texttt{BPE\_Overlap} ($\beta = -0{,}01472, p < 10^{-5}$) quyết định thiệt hại, còn độ phân mảnh \texttt{Fertility} không có ý nghĩa ($p = 0{,}707$).
+    \item \textbf{H5.2 (Chuyển tự ISO-15919 trên $12$ ngôn ngữ Ấn Độ, giữ nguyên $100\%$ ngữ pháp):} Khi chuyển mặt chữ sang Latin, độ trùng BPE nhảy vọt từ $10{,}47\% \to 67{,}10\%$, độ dài token/Anh giảm từ $4{,}77\times \to 2{,}27\times$, và \textbf{$12/12$ ngôn ngữ đảo chiều hoàn toàn từ gây hại ($+0{,}0064$) sang có lợi ($-0{,}0420$ BPC)}. Đáng chú ý, ngay cả sau chuyển tự, $\text{Uniform} (-0{,}0439)$ vẫn tốt hơn $\text{TIPA} (-0{,}0420)$.
+\end{itemize}
+
+\subsection{H6 \& H7: Độ lớn vs Hướng và Hồi quy đa biến tổng hợp}
+\begin{itemize}
+    \item \textbf{H6 (Scale grid \& Hướng ngẫu nhiên cùng norm):} \textit{Chưa có kết quả.}
+    \item \textbf{H7 (Hồi quy đa biến HC3 trên $160$ ngôn ngữ, $R^2 = 54{,}62\%$):} Khi đặt mọi biến lên cùng bàn cân, năng lực sẵn có của mô hình gốc \texttt{BPC\_Base} ($\beta = -0{,}01563, p < 10^{-5}$) và hệ chữ viết \texttt{is\_same\_script} ($\beta = -0{,}01209, p = 0{,}00027$) quyết định mạnh nhất mức thiệt hại $\text{TIPA}-\text{Base}$. Ngược lại, có donor cùng họ trong pool (\texttt{Has\_SameFamily\_Donor31}, $\beta = +0{,}00559, p = 0{,}00139$) không cứu được \texttt{TIPA}, và càng xa \texttt{URIEL} thì \texttt{TIPA} càng thua nặng chia đều \texttt{Uniform} ($\beta = +0{,}00597, p = 0{,}00008$).
+\end{itemize}
+
+\section{Kết luận tổng thể}
+Chuỗi thực nghiệm trên $160$--$161$ ngôn ngữ \texttt{FLORES-200+} đã chứng minh nhất quán rằng \textbf{khoảng cách loại hình ngôn ngữ URIEL là tiên nghiệm sai để gộp LoRA cho mô hình giải mã}:
+\begin{enumerate}
+    \item \textbf{Hiện tượng (C0, H1.3):} Gộp theo \texttt{URIEL} thua chia đều \texttt{Uniform} ở cả pool $17$ lẫn pool $31$ có họ hàng gần, gây hại ở nhóm khác chữ viết và làm tụt điểm dịch thuật trên $64$ ngôn ngữ không chạm đáy.
+    \item \textbf{Cơ chế (H1, H3, H4, H5, H7):} Vấn đề không nằm ở phép cộng tuyến tính (giữ $85{,}5\%$ khi có nguồn đúng) hay xung đột hướng \texttt{down\_proj} (H2 bị bác bỏ), mà vì \texttt{URIEL} hoàn toàn mù trước không gian trọng số $\Delta W$ (H3) nên chọn sai $76{,}9\%$ nguồn tối ưu (H1), gây đứt gãy biểu diễn ở $6$ tầng cuối lúc Tự Sinh (H4), trong khi khả năng cộng hưởng thực tế lại phụ thuộc vào \textbf{mặt chữ viết và từ vựng BPE} (H5, H7).
+\end{enumerate}
+
+\end{document}

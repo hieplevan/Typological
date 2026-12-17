@@ -1,0 +1,351 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[utf8]{vietnam}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+\usetheme{Madrid}
+\usecolortheme{whale}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+\definecolor{PrimaryBlue}{HTML}{1B365D}
+\definecolor{AccentBlue}{HTML}{2B6CB0}
+\definecolor{AlertRed}{HTML}{C53030}
+\definecolor{GoodGreen}{HTML}{2F855A}
+\definecolor{WarnAmber}{HTML}{B7791F}
+\definecolor{SoftGray}{HTML}{F4F6F9}
+\definecolor{RowHighlight}{HTML}{EBF8FF}
+\definecolor{RowBase}{HTML}{EDF2F7}
+\definecolor{RowBad}{HTML}{FFF5F5}
+\definecolor{GroupHeader}{HTML}{E2E8F0}
+
+\setbeamercolor{palette primary}{bg=PrimaryBlue,fg=white}
+\setbeamercolor{palette secondary}{bg=AccentBlue,fg=white}
+\setbeamercolor{palette tertiary}{bg=PrimaryBlue,fg=white}
+\setbeamercolor{structure}{fg=PrimaryBlue}
+\setbeamercolor{block title}{bg=PrimaryBlue,fg=white}
+\setbeamercolor{block body}{bg=SoftGray,fg=black}
+\setbeamercolor{block title alerted}{bg=AlertRed,fg=white}
+\setbeamercolor{block body alerted}{bg=RowBad,fg=black}
+\setbeamercolor{block title example}{bg=GoodGreen,fg=white}
+\setbeamercolor{block body example}{bg=RowHighlight,fg=black}
+
+\newcommand{\good}[1]{\textcolor{GoodGreen}{\textbf{#1}}}
+\newcommand{\bad}[1]{\textcolor{AlertRed}{\textbf{#1}}}
+\newcommand{\warn}[1]{\textcolor{WarnAmber}{\textbf{#1}}}
+
+\newsavebox{\fitb}
+\newcommand{\fitbox}[3]{\sbox{\fitb}{#3}\pgfmathsetmacro{\fitsc}{min(#1/\wd\fitb,#2/(\ht\fitb+\dp\fitb))}\scalebox{\fitsc}{\usebox{\fitb}}}
+
+\title[Typology Is the Wrong Merging Prior]{Đánh Giá Gộp Language Adapter Theo Typological\\Trên Mô Hình Decoder-Only LLM}
+\subtitle{Thực nghiệm quy mô lớn trên \texttt{Qwen/Qwen2.5-3B} ($160$--$161$ ngôn ngữ \texttt{FLORES-200+})}
+\author[]{}
+\date{}
+
+\begin{document}
+
+% =============================================================================
+% SLIDE 1: TRANG BÌA
+% =============================================================================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% =============================================================================
+% SLIDE 2: ĐẶT VẤN ĐỀ & LUẬN ĐIỂM C0
+% =============================================================================
+\begin{frame}{1. Đặt vấn đề \& Luận điểm chính (\texttt{C0})}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Giả định của \texttt{TIPA} (Prior ngữ pháp)}
+        \begin{itemize}
+          \item \textbf{TIPA} gộp các LoRA nguồn dựa trên độ gần loại hình ngôn ngữ \textbf{URIEL} (ngữ pháp, âm vị).
+          \item Giả định rằng các ngôn ngữ gần nhau về \texttt{URIEL} sẽ có trọng số LoRA tương thích và hỗ trợ lẫn nhau khi gộp lên Decoder.
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Luận điểm phản biện (\texttt{C0})}
+        \textbf{``Typology is the wrong merging prior''}:
+        \begin{itemize}
+          \item \textbf{Tiêu chí 1:} \texttt{TIPA} không thắng nổi chia đều (\texttt{Uniform}) và chọn bừa (\texttt{Random-5}).
+          \item \textbf{Tiêu chí 2:} \texttt{URIEL} không xếp hạng nguồn tốt hơn cách đơn giản (\textit{Chưa có kết quả}).
+          \item \textbf{Tiêu chí 3:} Mở rộng lên $31$ nguồn có họ hàng gần, \texttt{TIPA} vẫn không thắng \texttt{Uniform}.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =============================================================================
+% SLIDE 3: THIẾT LẬP THỰC NGHIỆM QUY MÔ FULL FLORES-200+
+% =============================================================================
+\begin{frame}{2. Thiết lập thực nghiệm (Quy mô Full \texttt{FLORES-200+})}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Mô hình \& Bộ LoRA}
+        \begin{itemize}
+          \item \textbf{Mô hình chính:} \texttt{Qwen/Qwen2.5-3B} ($36$ tầng, $151.936$ BPE, \texttt{bfloat16} offline).
+          \item \textbf{31 LoRA} ($r=16, \alpha=32$, seed $42$): $17$ nguồn chuẩn (\texttt{DONOR\_POOL\_17}) + $14$ adapter mở rộng / oracle.
+          \item \textbf{Chống lộ đáp án:} $100\%$ ngôn ngữ kiểm thử tách biệt khỏi $31$ ngôn ngữ đã train.
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.51\textwidth}
+      \vspace{0.1cm}
+      \resizebox{\linewidth}{!}{%
+        \begin{tabular}{lp{5.8cm}}
+          \toprule
+          \textbf{Cấu hình} & \textbf{Cách thực hiện} \\
+          \midrule
+          \rowcolor{RowBase}
+          \textbf{1. \texttt{Base}} & Mô hình gốc chưa gắn LoRA (Mốc chuẩn). \\
+          \addlinespace[4pt]
+          \textbf{2. \texttt{Single}} & Lấy $1$ donor gần nhất theo URIEL. \\
+          \addlinespace[4pt]
+          \textbf{3. \texttt{Uniform}} & Chia đều toàn bộ $17$ (hoặc $31$) nguồn. \\
+          \addlinespace[4pt]
+          \textbf{4. \texttt{Random-5}} & Chọn ngẫu nhiên $5$ nguồn, chia đều $1/5$. \\
+          \addlinespace[4pt]
+          \rowcolor{RowHighlight}
+          \textbf{5. \texttt{TIPA}} & Gộp Top-$5$ nguồn gần nhất theo trọng số URIEL. \\
+          \bottomrule
+        \end{tabular}%
+      }
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =============================================================================
+% SLIDE 4: C0 TEST 1 & TIÊU CHÍ 1, 3
+% =============================================================================
+\begin{frame}{3. GĐ1 (\texttt{C0}): \texttt{TIPA} thua chia đều trên $161$ ngôn ngữ (\texttt{TC1 \& TC3 Đạt})}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \resizebox{\linewidth}{!}{%
+        \begin{tabular}{lccccc}
+          \toprule
+          \textbf{Bài test (BPC $\downarrow$)} & \textbf{Số tiếng} & \textbf{Base} & \textbf{Single} & \textbf{Uniform} & \textbf{TIPA} \\
+          \midrule
+          FLORES (Toàn bộ) & $161$ & $2.1692$ & $2.2624$ & \good{2.1468} & $2.1514$ \\
+          Cùng chữ (\texttt{Latn/Cyrl}) & $107$ & $2.6147$ & $2.6929$ & \good{2.5780} & $2.5811$ \\
+          Khác chữ & $54$ & \good{1.2864} & $1.4094$ & $1.2923$ & \bad{1.3001} \\
+          NTREX-128 (Văn bản dài) & $17$ & \good{1.4574} & $1.5793$ & $1.4612$ & \bad{1.4688} \\
+          \bottomrule
+        \end{tabular}%
+      }
+    \end{column}
+
+    \begin{column}{0.41\textwidth}
+      \begin{alertblock}{Kết luận \texttt{TC1} \& \texttt{TC3}}
+        \begin{itemize}
+          \footnotesize
+          \item \textbf{\texttt{TC1} (\good{Đạt}):} $\text{TIPA} - \text{Uniform} = \bad{+0.00466}$ (\texttt{CI90} $[+0.0026, +0.0067]$) $\Rightarrow$ không thắng nổi chia đều.
+          \item \textbf{Khác chữ ($54$ tiếng):} \texttt{TIPA} tệ hơn cả \texttt{Base} (\bad{+0.0136}).
+          \item \textbf{\texttt{TC3} (Pool $31$, $N=139$, \good{Đạt}):} $\text{TIPA}(31) = 2.1514$ thua đậm $\text{Uniform}(31) = \good{2.1359}$ (\bad{+0.01540}).
+          \item \textit{Chờ kết quả:} \texttt{TC2}, Test 2 NLU, Test 3 MT.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =============================================================================
+% SLIDE 5: H1 - CỘNG TUYẾN TÍNH KHÔNG HỎNG, URIEL CHỌN SAI & TỤT DỊCH
+% =============================================================================
+\begin{frame}{4. \texttt{H1}: Cộng tuyến tính không hỏng --- \texttt{URIEL} chọn sai nguồn \& tụt dịch}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Phép cộng tuyến tính (\textit{Oracle-mix}, $N=11$)}
+        \begin{itemize}
+          \small
+          \item Pha $50\%$ Oracle + $50\%$ \texttt{TIPA}: giữ trung bình \good{85.50\%} lợi ích giảm BPC ($79.78\%$ ở $10$ tiếng biên độ $\ge 0.05$).
+          \item $\Rightarrow$ \textbf{Phép cộng tuyến tính không bị hỏng sẵn.}
+        \end{itemize}
+      \end{exampleblock}
+      \vspace{0.15cm}
+      \begin{block}{Lệch xếp hạng so với $w^*$ ($N=160$)}
+        \begin{itemize}
+          \small
+          \item \textbf{URIEL:} $\rho = 0.083$, $\text{Hit@1} = \bad{23.1\%}$ (trượt \bad{76.9\%} nguồn tốt nhất).
+          \item \textbf{BPE:} $\rho = 0.125$, $\text{Hit@1} = 24.4\%$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.49\textwidth}
+      \begin{alertblock}{\texttt{H1.3}: Dịch 2 chiều ($64$ tiếng không chạm đáy)}
+        \resizebox{\linewidth}{!}{%
+          \begin{tabular}{lccc}
+            \toprule
+            \textbf{Cấu hình} & \textbf{Tgt$\to$En} & \textbf{En$\to$Tgt} & \textbf{Rep-4\%} \\
+            \midrule
+            \rowcolor{RowBase}
+            \textbf{\texttt{Base}} & \good{46.62} & \good{34.70} & \good{17.21} \\
+            \texttt{Uniform} & 46.20 & 34.19 & 17.61 \\
+            \rowcolor{RowHighlight}
+            \textbf{\texttt{TIPA}} & \bad{46.10} & \bad{34.33} & 17.22 \\
+            \bottomrule
+          \end{tabular}%
+        }
+        \vspace{0.15cm}
+        \begin{itemize}
+          \footnotesize
+          \item \textbf{En$\to$Tgt:} Tụt ở \bad{46/64} tiếng ($p = \mathbf{0.00038}$); ngang \texttt{Uniform} ($p=0.987$).
+          \item \textbf{Tgt$\to$En:} Tụt ở \bad{57/64} tiếng ($p = \mathbf{5.67\times 10^{-10}}$).
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =============================================================================
+% SLIDE 6: H3 - URIEL MÙ TRƯỚC KHÔNG GIAN SVD & SDR
+% =============================================================================
+\begin{frame}{5. \texttt{H3}: \texttt{URIEL} mù trước góc SVD \& triệt tiêu trọng số $\Delta W$}
+  \centering
+  \resizebox{0.92\linewidth}{!}{%
+    \begin{tabular}{lcccc}
+      \toprule
+      \textbf{Nhóm cặp ($136$ cặp $\times 36$ tầng $\times 7$ module)} & \textbf{URIEL TB} & \textbf{Góc SVD ($^\circ$)} & \textbf{SDR ($\Delta W$)} & \textbf{Kiểm định thống kê} \\
+      \midrule
+      $20$ cặp gần URIEL nhất & $0.1773$ & $81.33^\circ$ & $0.4812$ & --- \\
+      $20$ cặp xa URIEL nhất & $0.4296$ & $81.63^\circ$ & $0.4818$ & Near vs Far: $p = \mathbf{0.4902}$ \\
+      \rowcolor{RowHighlight}
+      \textbf{Toàn bộ $136$ cặp (Mantel)} & $0.3072$ & $81.36^\circ$ & $0.4803$ & SVD $p=0.1354$ \;|\; SDR $p=0.5132$ \\
+      \bottomrule
+    \end{tabular}%
+  }
+
+  \vspace{0.25cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Kết luận \texttt{H3} (\good{Ủng hộ})}
+        \begin{itemize}
+          \small
+          \item Gần hay xa \texttt{URIEL} đều lệch không gian con $\sim 81.4^\circ$ và hụt năng lượng $\sim 48\%$ như nhau ($p = 0.4902$).
+          \item \texttt{URIEL} hoàn toàn không dự đoán được hình học $\Delta W$.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{alertblock}{Loại bỏ \texttt{H2} (\bad{Đã bác bỏ})}
+        \begin{itemize}
+          \small
+          \item Thực nghiệm $136$ cặp cho thấy vector \texttt{down\_proj} đều gần vuông góc ($\mathbf{87.08^\circ}$, $\cos=0.0509$).
+          \item Không tương quan với \texttt{URIEL} ($p = 0.999$) $\Rightarrow$ loại bỏ giả thuyết xung đột hướng neuron.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =============================================================================
+% SLIDE 7: H4 - ĐỨT GÃY 6 TẦNG CUỐI LÚC TỰ SINH (N=160)
+% =============================================================================
+\begin{frame}{6. \texttt{H4}: Đứt gãy biểu diễn CKA ở $6$ tầng cuối lúc Tự Sinh ($N=160$)}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[ybar, width=\linewidth, height=4.4cm, bar width=13pt,
+          symbolic x coords={L0-L29,L30-L35}, xtick=data,
+          ylabel={\scriptsize Linear CKA (Base vs TIPA)}, tick label style={font=\scriptsize},
+          ymin=0.35, ymax=1.08, legend style={font=\scriptsize, at={(0.5,1.02)}, anchor=south, legend columns=3},
+          enlarge x limits=0.45, grid=major]
+          \addplot[fill=PrimaryBlue!80] coordinates {(L0-L29,0.9977) (L30-L35,0.9124)};
+          \addlegendentry{Đọc}
+          \addplot[fill=GoodGreen!80] coordinates {(L0-L29,0.9573) (L30-L35,0.9246)};
+          \addlegendentry{Dịch$\to$En}
+          \addplot[fill=AlertRed!85] coordinates {(L0-L29,0.8655) (L30-L35,0.5033)};
+          \addlegendentry{Sinh$\to$Đích}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+
+    \begin{column}{0.49\textwidth}
+      \begin{alertblock}{Kết luận \texttt{H4.1 \& H4.2} (\good{Ủng hộ mạnh})}
+        \begin{itemize}
+          \small
+          \item \textbf{Sụp đúng lúc Tự Sinh ở $L30$--$L35$:} CKA rơi xuống \bad{0.5033} (sụt \bad{-40.9\%}) trên \textbf{160/160 ngôn ngữ} ($p = 5.24\times 10^{-28}$), cả Cùng chữ ($0.507$) lẫn Khác chữ ($0.498$).
+          \item \textbf{Giữ Base 6 tầng cuối (\texttt{keep30}):} giảm BPC từ $2.1517 \to \good{2.1487}$ ($p = 0.0115$).
+          \item \textbf{Chỉ gộp 12 tầng đầu (\texttt{b0\_11}):} giảm tiếp xuống \good{2.1456} ($91/160$ tiếng, $p = 0.00089$).
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =============================================================================
+% SLIDE 8: H5 - RÀO CẢN CHỮ VIẾT & CHUYỂN TỰ LATIN
+% =============================================================================
+\begin{frame}{7. \texttt{H5}: Rào cản nằm ở Hệ chữ viết \& Từ vựng BPE}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[ybar, width=\linewidth, height=4.2cm, bar width=22pt,
+          symbolic x coords={Native,Latin}, xtick={Native,Latin},
+          xticklabels={Chữ gốc Ấn Độ,Chuyển tự Latin},
+          ylabel={\scriptsize $\Delta$BPC (\texttt{TIPA}$-$\texttt{Base})}, tick label style={font=\scriptsize},
+          ymin=-0.055, ymax=0.02, nodes near coords, nodes near coords style={font=\scriptsize},
+          every node near coord/.append style={/pgf/number format/fixed, /pgf/number format/precision=4},
+          enlarge x limits=0.5, grid=major]
+          \addplot[fill=AlertRed!80] coordinates {(Native,0.0064) (Latin,-0.0420)};
+        \end{axis}
+      \end{tikzpicture}
+      {\footnotesize \texttt{H5.2}: $12$ ngôn ngữ Ấn Độ, giữ nguyên $100\%$ ngữ pháp.}
+    \end{column}
+
+    \begin{column}{0.51\textwidth}
+      \begin{exampleblock}{Kết luận \texttt{H5.1 \& H5.2} (\good{Ủng hộ tuyệt đối})}
+        \begin{itemize}
+          \small
+          \item \textbf{Hồi quy $161$ tiếng ($R^2 = 50.1\%$):} \texttt{is\_latin} ($p<10^{-5}$) và \texttt{BPE\_Overlap} ($p<10^{-5}$) quyết định thiệt hại; \texttt{Fertility} vô nghĩa ($p = 0.71$).
+          \item \textbf{Chuyển tự $12$ tiếng Ấn Độ $\to$ Latin:} Trùng BPE tăng $\mathbf{10.5\% \to 67.1\%}$, độ dài giảm $4.77\times \to 2.27\times$.
+          \item \textbf{12/12 tiếng đảo chiều:} từ hại (\bad{+0.0064}) sang lợi (\good{-0.0420}); nhưng \texttt{Uniform} (\good{-0.0439}) vẫn thắng \texttt{TIPA}.
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =============================================================================
+% SLIDE 9: H7 & TỔNG KẾT
+% =============================================================================
+\begin{frame}{8. \texttt{H7} (Hồi quy $160$ tiếng) \& Tổng kết tiến độ}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{\texttt{H7}: Đặt mọi biến lên bàn cân ($R^2 = 54.6\%$)}
+        \begin{itemize}
+          \small
+          \item \textbf{Quyết định thiệt hại mạnh nhất:} Năng lực gốc \texttt{BPC\_Base} ($p<10^{-5}$) \& hệ chữ viết \texttt{is\_same\_script} ($p=0.00027$).
+          \item \textbf{Có họ gần không cứu được:} \texttt{Has\_SameFamily\_Donor31} ($p=0.0014$); càng xa \texttt{URIEL} càng thua \texttt{Uniform} ($p=0.00008$).
+        \end{itemize}
+      \end{block}
+    \end{column}
+
+    \begin{column}{0.49\textwidth}
+      \begin{alertblock}{Tổng kết \& Phần đang chờ}
+        \begin{itemize}
+          \small
+          \item \good{Đã chứng minh ($160$--$161$ tiếng):} \texttt{C0 (Test 1, TC1, TC3)}, \texttt{H1}, \texttt{H3}, \texttt{H4}, \texttt{H5}, \texttt{H7}.
+          \item \bad{Đã bác bỏ \& loại:} \texttt{H2} (xung đột hướng \texttt{down\_proj}).
+          \item \warn{Chưa có kết quả:} \texttt{GĐ1.TC2} (Bake-off), \texttt{GĐ1.2} (NLU), \texttt{GĐ1.3} (C0 MT), \texttt{H6} (Norm vs Hướng).
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}
