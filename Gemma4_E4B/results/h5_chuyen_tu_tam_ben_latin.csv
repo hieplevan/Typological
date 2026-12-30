@@ -1,0 +1,7 @@
+Target_Lang,Script,Version,BPE_Overlap_Pct,Token_Len_vs_Eng,BPC_Base,BPC_Uniform,BPC_TIPA,Delta_TIPA_minus_Base,Delta_Unif_minus_Base
+ben,Beng,Chữ gốc (Native),0.84,1.271,0.57818,0.56481,0.56666,-0.01152,-0.01338
+ben,Beng,Chuyển tự Latin,30.99,2.865,1.42786,1.40586,1.41037,-0.01749,-0.022
+nep,Deva,Chữ gốc (Native),47.09,1.54,0.63384,0.61227,0.61125,-0.02258,-0.02157
+nep,Deva,Chuyển tự Latin,31.87,2.62,1.54317,1.51127,1.50862,-0.03455,-0.0319
+tam,Taml,Chữ gốc (Native),0.92,1.519,0.48071,0.46761,0.46785,-0.01286,-0.01309
+tam,Taml,Chuyển tự Latin,32.09,3.455,1.16341,1.14454,1.14438,-0.01903,-0.01887

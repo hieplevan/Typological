@@ -1,0 +1,42 @@
+{
+  "run_by": "mhieu",
+  "finished_utc": "2026-12-28T07:40:54.877750+00:00",
+  "base_model_id": "Qwen/Qwen3-4B-Base",
+  "pilot_mode": true,
+  "seed": 42,
+  "n_sents": {
+    "N_BPC_SENTS": 50,
+    "N_BAKEOFF_SENTS": 50,
+    "N_SINGLE_MATRIX_SENTS": 50,
+    "N_CKA": 50,
+    "N_MT": 30,
+    "N_MT_SENTS": 30
+  },
+  "manifest": "/kaggle/input/notebooks/xvmhieu/wheels-data-modelqwen2-5/offline_bundle/pilot_manifest_partA.json",
+  "n_targets": 24,
+  "adapters": [
+    "arb",
+    "cmn",
+    "deu",
+    "eng",
+    "est",
+    "grn",
+    "hat",
+    "hin",
+    "ind",
+    "jav",
+    "mya",
+    "rus",
+    "tam",
+    "tuk",
+    "tur",
+    "vie"
+  ],
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "python": "3.13.16",
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "peft": "0.21.2"
+  }
+}

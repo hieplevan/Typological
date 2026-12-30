@@ -1,0 +1,360 @@
+Bang,Hang,Chi_so,Gia_tri
+Tab3/4 C0-H1 BPC,Toàn bộ,N,24
+Tab3/4 C0-H1 BPC,Toàn bộ,BPC_Base,1.2988233333333337
+Tab3/4 C0-H1 BPC,Toàn bộ,BPC_Uniform,1.2865641666666665
+Tab3/4 C0-H1 BPC,Toàn bộ,BPC_TIPA,1.2880458333333333
+Tab3/4 C0-H1 BPC,Toàn bộ,BPC_Random5,1.2903562499999999
+Tab3/4 C0-H1 BPC,Toàn bộ,Delta_TIPA_Base,-0.010775833333333333
+Tab3/4 C0-H1 BPC,Toàn bộ,Delta_TIPA_Uniform,0.0014820833333333333
+Tab3/4 C0-H1 BPC,Cùng chữ,N,15
+Tab3/4 C0-H1 BPC,Cùng chữ,BPC_Base,1.7268266666666667
+Tab3/4 C0-H1 BPC,Cùng chữ,BPC_Uniform,1.7152213333333333
+Tab3/4 C0-H1 BPC,Cùng chữ,BPC_TIPA,1.716252
+Tab3/4 C0-H1 BPC,Cùng chữ,BPC_Random5,1.7206026666666665
+Tab3/4 C0-H1 BPC,Cùng chữ,Delta_TIPA_Base,-0.01057333333333333
+Tab3/4 C0-H1 BPC,Cùng chữ,Delta_TIPA_Uniform,0.0010306666666666665
+Tab3/4 C0-H1 BPC,Khác chữ,N,9
+Tab3/4 C0-H1 BPC,Khác chữ,BPC_Base,0.5854844444444445
+Tab3/4 C0-H1 BPC,Khác chữ,BPC_Uniform,0.5721355555555554
+Tab3/4 C0-H1 BPC,Khác chữ,BPC_TIPA,0.5743688888888889
+Tab3/4 C0-H1 BPC,Khác chữ,BPC_Random5,0.5732788888888889
+Tab3/4 C0-H1 BPC,Khác chữ,Delta_TIPA_Base,-0.011113333333333333
+Tab3/4 C0-H1 BPC,Khác chữ,Delta_TIPA_Uniform,0.0022344444444444443
+Tab4 H1 pool 31,chưa train (pool 16),N,18
+Tab4 H1 pool 31,chưa train (pool 16),BPC_Base,1.2419411111111112
+Tab4 H1 pool 31,chưa train (pool 16),BPC_Uniform31,1.2204738888888889
+Tab4 H1 pool 31,chưa train (pool 16),BPC_TIPA31,1.2253555555555555
+Tab4 H1 pool 31,chưa train (pool 16),Delta_TIPA31_Unif31,0.004882777777777777
+Tab4 H1 pool 31,"chưa train, có họ (pool 16)",N,13
+Tab4 H1 pool 31,"chưa train, có họ (pool 16)",BPC_Base,1.1851330769230768
+Tab4 H1 pool 31,"chưa train, có họ (pool 16)",BPC_Uniform31,1.1638515384615384
+Tab4 H1 pool 31,"chưa train, có họ (pool 16)",BPC_TIPA31,1.1662415384615383
+Tab4 H1 pool 31,"chưa train, có họ (pool 16)",Delta_TIPA31_Unif31,0.0023915384615384614
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Uniform,N,24
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Uniform,N_Scripts,11
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Uniform,Mean,0.00148
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Uniform,CI90_Low,-0.0005
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Uniform,CI90_High,0.00349
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Uniform,CI90_Low_Cluster,-0.00015
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Uniform,CI90_High_Cluster,0.00276
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Uniform,Trong_bien_0005,True
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Uniform,A_khong_hon_B_0005,True
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Random5_PerTarget,N,24
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Random5_PerTarget,N_Scripts,11
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Random5_PerTarget,Mean,-0.00322
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Random5_PerTarget,CI90_Low,-0.00647
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Random5_PerTarget,CI90_High,-0.00028
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Random5_PerTarget,CI90_Low_Cluster,-0.0042
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Random5_PerTarget,CI90_High_Cluster,-0.00094
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Random5_PerTarget,Trong_bien_0005,True
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Random5_PerTarget,A_khong_hon_B_0005,True
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Top5Uniform,N,24
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Top5Uniform,N_Scripts,11
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Top5Uniform,Mean,-0.00041
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Top5Uniform,CI90_Low,-0.00101
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Top5Uniform,CI90_High,0.00014
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Top5Uniform,CI90_Low_Cluster,-0.00069
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Top5Uniform,CI90_High_Cluster,0.00043
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Top5Uniform,Trong_bien_0005,True
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA - Top5Uniform,A_khong_hon_B_0005,True
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",Top5Uniform - Uniform,N,24
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",Top5Uniform - Uniform,N_Scripts,11
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",Top5Uniform - Uniform,Mean,0.00189
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",Top5Uniform - Uniform,CI90_Low,0.00022
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",Top5Uniform - Uniform,CI90_High,0.00367
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",Top5Uniform - Uniform,CI90_Low_Cluster,-0.00017
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",Top5Uniform - Uniform,CI90_High_Cluster,0.00281
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",Top5Uniform - Uniform,Trong_bien_0005,True
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",Top5Uniform - Uniform,A_khong_hon_B_0005,True
+"TC1/TC3 CI (quyết định: cluster, ±0.005)","TC3 chỉ mô tả: TIPA - Uniform, pool 16 adapter (không phải 31)",N,13
+"TC1/TC3 CI (quyết định: cluster, ±0.005)","TC3 chỉ mô tả: TIPA - Uniform, pool 16 adapter (không phải 31)",N_Scripts,7
+"TC1/TC3 CI (quyết định: cluster, ±0.005)","TC3 chỉ mô tả: TIPA - Uniform, pool 16 adapter (không phải 31)",Mean,0.00239
+"TC1/TC3 CI (quyết định: cluster, ±0.005)","TC3 chỉ mô tả: TIPA - Uniform, pool 16 adapter (không phải 31)",CI90_Low,-0.0024
+"TC1/TC3 CI (quyết định: cluster, ±0.005)","TC3 chỉ mô tả: TIPA - Uniform, pool 16 adapter (không phải 31)",CI90_High,0.00687
+"TC1/TC3 CI (quyết định: cluster, ±0.005)","TC3 chỉ mô tả: TIPA - Uniform, pool 16 adapter (không phải 31)",CI90_Low_Cluster,-0.00121
+"TC1/TC3 CI (quyết định: cluster, ±0.005)","TC3 chỉ mô tả: TIPA - Uniform, pool 16 adapter (không phải 31)",CI90_High_Cluster,0.00596
+"TC1/TC3 CI (quyết định: cluster, ±0.005)","TC3 chỉ mô tả: TIPA - Uniform, pool 16 adapter (không phải 31)",Trong_bien_0005,False
+"TC1/TC3 CI (quyết định: cluster, ±0.005)","TC3 chỉ mô tả: TIPA - Uniform, pool 16 adapter (không phải 31)",A_khong_hon_B_0005,True
+"TC1/TC3 CI (quyết định: cluster, ±0.005)",TIPA,n_eff trung bình,4.872875
+Tab3 NTREX-128,Toàn bộ,N,17
+Tab3 NTREX-128,Toàn bộ,DocBPC_Base,0.8949094117647057
+Tab3 NTREX-128,Toàn bộ,DocBPC_Single,0.9313870588235293
+Tab3 NTREX-128,Toàn bộ,DocBPC_Uniform,0.8946429411764705
+Tab3 NTREX-128,Toàn bộ,DocBPC_TIPA,0.8964405882352943
+Tab3 NTREX-128,Toàn bộ,TIPA - Base,0.001531176470588232
+Tab3 NTREX-128,Toàn bộ,TIPA - Uniform,0.0017976470588235182
+Tab3 NTREX-128,Cùng chữ,N,8
+Tab3 NTREX-128,Cùng chữ,DocBPC_Base,1.30214375
+Tab3 NTREX-128,Cùng chữ,DocBPC_Single,1.35796625
+Tab3 NTREX-128,Cùng chữ,DocBPC_Uniform,1.3025350000000002
+Tab3 NTREX-128,Cùng chữ,DocBPC_TIPA,1.30497375
+Tab3 NTREX-128,Cùng chữ,TIPA - Base,0.002829999999999999
+Tab3 NTREX-128,Cùng chữ,TIPA - Uniform,0.0024387499999999618
+Tab3 NTREX-128,Khác chữ,N,9
+Tab3 NTREX-128,Khác chữ,DocBPC_Base,0.5329233333333333
+Tab3 NTREX-128,Khác chữ,DocBPC_Single,0.5522055555555556
+Tab3 NTREX-128,Khác chữ,DocBPC_Uniform,0.5320722222222222
+Tab3 NTREX-128,Khác chữ,DocBPC_TIPA,0.5333
+Tab3 NTREX-128,Khác chữ,TIPA - Base,0.00037666666666666095
+Tab3 NTREX-128,Khác chữ,TIPA - Uniform,0.0012277777777777905
+Tab5 H1.2 (nguồn đơn w=1.0),URIEL,Hit@1 (%),16.666666666666664
+Tab5 H1.2 (nguồn đơn w=1.0),URIEL,Hit@3 (%),41.66666666666667
+Tab5 H1.2 (nguồn đơn w=1.0),URIEL,Spearman rho,-0.037729166666666675
+Tab5 H1.2 (nguồn đơn w=1.0),URIEL,NDCG@3,0.6398541666666667
+Tab5 H1.2 (nguồn đơn w=1.0),Same_Family,Hit@1 (%),13.750000000000002
+Tab5 H1.2 (nguồn đơn w=1.0),Same_Family,Hit@3 (%),34.76851851851852
+Tab5 H1.2 (nguồn đơn w=1.0),Same_Family,Spearman rho,0.027983333333333332
+Tab5 H1.2 (nguồn đơn w=1.0),Same_Family,NDCG@3,0.7026875
+Tab5 H1.2 (nguồn đơn w=1.0),URIEL - Same_Family,rho diff,-0.0657125
+Tab5 H1.2 (nguồn đơn w=1.0),URIEL - Same_Family,CI90,"[-0.1756, 0.0443]"
+Tab5 H1.2 (nguồn đơn w=1.0),Same_Script,Hit@1 (%),15.138888888888888
+Tab5 H1.2 (nguồn đơn w=1.0),Same_Script,Hit@3 (%),29.675925925925927
+Tab5 H1.2 (nguồn đơn w=1.0),Same_Script,Spearman rho,-0.01951666666666667
+Tab5 H1.2 (nguồn đơn w=1.0),Same_Script,NDCG@3,0.7245708333333333
+Tab5 H1.2 (nguồn đơn w=1.0),URIEL - Same_Script,rho diff,-0.018212500000000006
+Tab5 H1.2 (nguồn đơn w=1.0),URIEL - Same_Script,CI90,"[-0.1802, 0.1395]"
+Tab5 H1.2 (nguồn đơn w=1.0),BPE_Overlap,Hit@1 (%),16.666666666666664
+Tab5 H1.2 (nguồn đơn w=1.0),BPE_Overlap,Hit@3 (%),50.0
+Tab5 H1.2 (nguồn đơn w=1.0),BPE_Overlap,Spearman rho,-0.09342499999999998
+Tab5 H1.2 (nguồn đơn w=1.0),BPE_Overlap,NDCG@3,0.559575
+Tab5 H1.2 (nguồn đơn w=1.0),URIEL - BPE_Overlap,rho diff,0.05569583333333331
+Tab5 H1.2 (nguồn đơn w=1.0),URIEL - BPE_Overlap,CI90,"[-0.1047, 0.2146]"
+Tab5 H1.2 (nguồn đơn w=1.0),BPE_Overlap_Dev,Hit@1 (%),16.666666666666664
+Tab5 H1.2 (nguồn đơn w=1.0),BPE_Overlap_Dev,Hit@3 (%),50.0
+Tab5 H1.2 (nguồn đơn w=1.0),BPE_Overlap_Dev,Spearman rho,-0.057074999999999994
+Tab5 H1.2 (nguồn đơn w=1.0),BPE_Overlap_Dev,NDCG@3,0.5827708333333333
+Tab5 H1.2 (nguồn đơn w=1.0),URIEL - BPE_Overlap_Dev,rho diff,0.01934583333333333
+Tab5 H1.2 (nguồn đơn w=1.0),URIEL - BPE_Overlap_Dev,CI90,"[-0.1403, 0.1772]"
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Toàn bộ,BPC_URIEL_TIPA,1.2880458333333333
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Toàn bộ,BPC_BPE_Subword,1.2910199999999998
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Toàn bộ,BPC_BPE_Subword_Dev,1.29418375
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Toàn bộ,Hit1_URIEL,0.16666666666666666
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Toàn bộ,Hit1_BPE,0.25
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Toàn bộ,Hit1_BPE_Dev,0.4166666666666667
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Toàn bộ,Hit3_URIEL,0.4166666666666667
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Toàn bộ,Hit3_BPE,0.5416666666666666
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Toàn bộ,Hit3_BPE_Dev,0.5416666666666666
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Cùng chữ,BPC_URIEL_TIPA,1.716252
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Cùng chữ,BPC_BPE_Subword,1.7190580000000002
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Cùng chữ,BPC_BPE_Subword_Dev,1.7232093333333334
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Cùng chữ,Hit1_URIEL,0.2
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Cùng chữ,Hit1_BPE,0.13333333333333333
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Cùng chữ,Hit1_BPE_Dev,0.13333333333333333
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Cùng chữ,Hit3_URIEL,0.3333333333333333
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Cùng chữ,Hit3_BPE,0.3333333333333333
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Cùng chữ,Hit3_BPE_Dev,0.3333333333333333
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Khác chữ,BPC_URIEL_TIPA,0.5743688888888889
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Khác chữ,BPC_BPE_Subword,0.5776233333333334
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Khác chữ,BPC_BPE_Subword_Dev,0.5791411111111111
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Khác chữ,Hit1_URIEL,0.1111111111111111
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Khác chữ,Hit1_BPE,0.4444444444444444
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Khác chữ,Hit1_BPE_Dev,0.8888888888888888
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Khác chữ,Hit3_URIEL,0.5555555555555556
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Khác chữ,Hit3_BPE,0.8888888888888888
+"H1 gộp theo URIEL vs BPE (devtest = cách cũ, Dev = đề xuất)",Khác chữ,Hit3_BPE_Dev,0.8888888888888888
+Tab4 H2,20 cặp gần URIEL nhất,SVD_Angle_Deg,83.46
+Tab4 H2,20 cặp gần URIEL nhất,SDR_DeltaW,0.4844
+Tab4 H2,20 cặp gần URIEL nhất,URIEL_Mean,0.263
+Tab4 H2,20 cặp gần URIEL nhất,Mantel_SVD_rho,
+Tab4 H2,20 cặp gần URIEL nhất,Mantel_SVD_p,
+Tab4 H2,20 cặp gần URIEL nhất,Mantel_SDR_rho,
+Tab4 H2,20 cặp gần URIEL nhất,Mantel_SDR_p,
+Tab4 H2,20 cặp gần URIEL nhất,Near_vs_Far_p,
+Tab4 H2,20 cặp gần URIEL nhất,Random_Angle_Deg,87.2
+Tab4 H2,20 cặp gần URIEL nhất,Near_vs_Far_p_SDR,0.6452
+Tab4 H2,20 cặp gần URIEL nhất,Ket_Luan_De_Xuat,Chưa kết luận
+Tab4 H2,20 cặp xa URIEL nhất,SVD_Angle_Deg,83.49
+Tab4 H2,20 cặp xa URIEL nhất,SDR_DeltaW,0.4849
+Tab4 H2,20 cặp xa URIEL nhất,URIEL_Mean,0.3774
+Tab4 H2,20 cặp xa URIEL nhất,Mantel_SVD_rho,
+Tab4 H2,20 cặp xa URIEL nhất,Mantel_SVD_p,
+Tab4 H2,20 cặp xa URIEL nhất,Mantel_SDR_rho,
+Tab4 H2,20 cặp xa URIEL nhất,Mantel_SDR_p,
+Tab4 H2,20 cặp xa URIEL nhất,Near_vs_Far_p,
+Tab4 H2,20 cặp xa URIEL nhất,Random_Angle_Deg,87.2
+Tab4 H2,20 cặp xa URIEL nhất,Near_vs_Far_p_SDR,0.6452
+Tab4 H2,20 cặp xa URIEL nhất,Ket_Luan_De_Xuat,Chưa kết luận
+Tab4 H2,Toàn bộ 45 cặp (Mantel),SVD_Angle_Deg,83.47
+Tab4 H2,Toàn bộ 45 cặp (Mantel),SDR_DeltaW,0.4847
+Tab4 H2,Toàn bộ 45 cặp (Mantel),URIEL_Mean,0.3194
+Tab4 H2,Toàn bộ 45 cặp (Mantel),Mantel_SVD_rho,0.0372
+Tab4 H2,Toàn bộ 45 cặp (Mantel),Mantel_SVD_p,0.8756
+Tab4 H2,Toàn bộ 45 cặp (Mantel),Mantel_SDR_rho,0.1607
+Tab4 H2,Toàn bộ 45 cặp (Mantel),Mantel_SDR_p,0.4753
+Tab4 H2,Toàn bộ 45 cặp (Mantel),Near_vs_Far_p,0.9676
+Tab4 H2,Toàn bộ 45 cặp (Mantel),Random_Angle_Deg,87.2
+Tab4 H2,Toàn bộ 45 cặp (Mantel),Near_vs_Far_p_SDR,0.6452
+Tab4 H2,Toàn bộ 45 cặp (Mantel),Ket_Luan_De_Xuat,Chưa kết luận
+Tab3/4 H3,nhóm Base >= 18 chrF (chọn trên dev),N,24
+Tab3/4 H3,base,chrF Tgt->En,62.02108333333334
+Tab3/4 H3,base,chrF En->Tgt,48.951458333333335
+Tab3/4 H3,base,Rep-4% En->Tgt (tiếng có dấu cách),9.650714285714283
+Tab3/4 H3,tipa,chrF Tgt->En,63.07783333333333
+Tab3/4 H3,tipa,chrF En->Tgt,48.92316666666667
+Tab3/4 H3,tipa,Rep-4% En->Tgt (tiếng có dấu cách),9.15204761904762
+Tab3/4 H3,uniform,chrF Tgt->En,63.07895833333333
+Tab3/4 H3,uniform,chrF En->Tgt,48.66141666666667
+Tab3/4 H3,uniform,Rep-4% En->Tgt (tiếng có dấu cách),10.514761904761906
+Tab3 H3 delta,uniform - base,Tgt->En,1.0578750000000003
+Tab3 H3 delta,tipa - base,Tgt->En,1.0567499999999994
+Tab3 H3 delta,tipa - uniform,Tgt->En,-0.0011250000000009308
+Tab3 H3 delta,uniform - base,En->Tgt,-0.2900416666666666
+Tab3 H3 delta,tipa - base,En->Tgt,-0.028291666666665865
+Tab3 H3 delta,tipa - uniform,En->Tgt,0.26175000000000076
+Tab4 H3 số tiếng tụt + Wilcoxon (En->Tgt),uniform - base,N,24
+Tab4 H3 số tiếng tụt + Wilcoxon (En->Tgt),uniform - base,N_Tut,13
+Tab4 H3 số tiếng tụt + Wilcoxon (En->Tgt),uniform - base,Mean,-0.2900416666666666
+Tab4 H3 số tiếng tụt + Wilcoxon (En->Tgt),uniform - base,Wilcoxon_p,0.6839864253997803
+Tab4 H3 số tiếng tụt + Wilcoxon (En->Tgt),tipa - base,N,24
+Tab4 H3 số tiếng tụt + Wilcoxon (En->Tgt),tipa - base,N_Tut,12
+Tab4 H3 số tiếng tụt + Wilcoxon (En->Tgt),tipa - base,Mean,-0.0282916666666658
+Tab4 H3 số tiếng tụt + Wilcoxon (En->Tgt),tipa - base,Wilcoxon_p,1.0
+Tab4 H3 số tiếng tụt + Wilcoxon (En->Tgt),tipa - uniform,N,24
+Tab4 H3 số tiếng tụt + Wilcoxon (En->Tgt),tipa - uniform,N_Tut,9
+Tab4 H3 số tiếng tụt + Wilcoxon (En->Tgt),tipa - uniform,Mean,0.2617500000000007
+Tab4 H3 số tiếng tụt + Wilcoxon (En->Tgt),tipa - uniform,Wilcoxon_p,0.1073825359344482
+Tab4 H4.1 theo chữ viết,Latin,BPE_Overlap_Pct,51.51076923076923
+Tab4 H4.1 theo chữ viết,Latin,Token_Len_vs_Eng,1.8406538461538464
+Tab4 H4.1 theo chữ viết,Latin,Delta_TIPA_Base,-0.010300769230769228
+Tab4 H4.1 theo chữ viết,Latin,Delta_TIPA_Unif,0.0017661538461538463
+Tab4 H4.1 theo chữ viết,Latin,N,13
+Tab4 H4.1 theo chữ viết,Non-Latin,BPE_Overlap_Pct,12.288181818181819
+Tab4 H4.1 theo chữ viết,Non-Latin,Token_Len_vs_Eng,1.9472454545454545
+Tab4 H4.1 theo chữ viết,Non-Latin,Delta_TIPA_Base,-0.011337272727272729
+Tab4 H4.1 theo chữ viết,Non-Latin,Delta_TIPA_Unif,0.0011463636363636363
+Tab4 H4.1 theo chữ viết,Non-Latin,N,11
+Tab4 H4.1 HC3,khong_tai_nguyen | const,Beta,-0.0107758333333333
+Tab4 H4.1 HC3,khong_tai_nguyen | const,SE_HC3,0.002091749974394
+Tab4 H4.1 HC3,khong_tai_nguyen | const,p_value,4.855592571339058e-05
+Tab4 H4.1 HC3,khong_tai_nguyen | const,R2,0.119605808172082
+Tab4 H4.1 HC3,khong_tai_nguyen | const,N,24
+Tab4 H4.1 HC3,khong_tai_nguyen | const,underpowered,True
+Tab4 H4.1 HC3,khong_tai_nguyen | is_latin,Beta,0.0036615751950442
+Tab4 H4.1 HC3,khong_tai_nguyen | is_latin,SE_HC3,0.0029720610182021
+Tab4 H4.1 HC3,khong_tai_nguyen | is_latin,p_value,0.2322383004795245
+Tab4 H4.1 HC3,khong_tai_nguyen | is_latin,R2,0.119605808172082
+Tab4 H4.1 HC3,khong_tai_nguyen | is_latin,N,24
+Tab4 H4.1 HC3,khong_tai_nguyen | is_latin,underpowered,True
+Tab4 H4.1 HC3,khong_tai_nguyen | Token_Len_vs_Eng,Beta,0.0021667849274902
+Tab4 H4.1 HC3,khong_tai_nguyen | Token_Len_vs_Eng,SE_HC3,0.0014212392225002
+Tab4 H4.1 HC3,khong_tai_nguyen | Token_Len_vs_Eng,p_value,0.1430230635219971
+Tab4 H4.1 HC3,khong_tai_nguyen | Token_Len_vs_Eng,R2,0.119605808172082
+Tab4 H4.1 HC3,khong_tai_nguyen | Token_Len_vs_Eng,N,24
+Tab4 H4.1 HC3,khong_tai_nguyen | Token_Len_vs_Eng,underpowered,True
+Tab4 H4.1 HC3,khong_tai_nguyen | BPE_Overlap_Pct,Beta,-0.0035142688095637
+Tab4 H4.1 HC3,khong_tai_nguyen | BPE_Overlap_Pct,SE_HC3,0.002720714221461
+Tab4 H4.1 HC3,khong_tai_nguyen | BPE_Overlap_Pct,p_value,0.2111993002427101
+Tab4 H4.1 HC3,khong_tai_nguyen | BPE_Overlap_Pct,R2,0.119605808172082
+Tab4 H4.1 HC3,khong_tai_nguyen | BPE_Overlap_Pct,N,24
+Tab4 H4.1 HC3,khong_tai_nguyen | BPE_Overlap_Pct,underpowered,True
+Tab4 H4.1 HC3,co_tai_nguyen | const,Beta,-0.0107758333333333
+Tab4 H4.1 HC3,co_tai_nguyen | const,SE_HC3,0.002282031126483
+Tab4 H4.1 HC3,co_tai_nguyen | const,p_value,0.0001483601268696
+Tab4 H4.1 HC3,co_tai_nguyen | const,R2,0.1329871285613338
+Tab4 H4.1 HC3,co_tai_nguyen | const,N,24
+Tab4 H4.1 HC3,co_tai_nguyen | const,underpowered,True
+Tab4 H4.1 HC3,co_tai_nguyen | is_latin,Beta,0.003676835106275
+Tab4 H4.1 HC3,co_tai_nguyen | is_latin,SE_HC3,0.0028022198082771
+Tab4 H4.1 HC3,co_tai_nguyen | is_latin,p_value,0.2051133877238149
+Tab4 H4.1 HC3,co_tai_nguyen | is_latin,R2,0.1329871285613338
+Tab4 H4.1 HC3,co_tai_nguyen | is_latin,N,24
+Tab4 H4.1 HC3,co_tai_nguyen | is_latin,underpowered,True
+Tab4 H4.1 HC3,co_tai_nguyen | Token_Len_vs_Eng,Beta,0.0026503619955249
+Tab4 H4.1 HC3,co_tai_nguyen | Token_Len_vs_Eng,SE_HC3,0.0017411343742165
+Tab4 H4.1 HC3,co_tai_nguyen | Token_Len_vs_Eng,p_value,0.1444277835985634
+Tab4 H4.1 HC3,co_tai_nguyen | Token_Len_vs_Eng,R2,0.1329871285613338
+Tab4 H4.1 HC3,co_tai_nguyen | Token_Len_vs_Eng,N,24
+Tab4 H4.1 HC3,co_tai_nguyen | Token_Len_vs_Eng,underpowered,True
+Tab4 H4.1 HC3,co_tai_nguyen | BPE_Overlap_Pct,Beta,-0.0033017602555717
+Tab4 H4.1 HC3,co_tai_nguyen | BPE_Overlap_Pct,SE_HC3,0.0028230295118554
+Tab4 H4.1 HC3,co_tai_nguyen | BPE_Overlap_Pct,p_value,0.2566332925566091
+Tab4 H4.1 HC3,co_tai_nguyen | BPE_Overlap_Pct,R2,0.1329871285613338
+Tab4 H4.1 HC3,co_tai_nguyen | BPE_Overlap_Pct,N,24
+Tab4 H4.1 HC3,co_tai_nguyen | BPE_Overlap_Pct,underpowered,True
+Tab4 H4.1 HC3,co_tai_nguyen | Log10_Wiki_Articles,Beta,0.0012359934814879
+Tab4 H4.1 HC3,co_tai_nguyen | Log10_Wiki_Articles,SE_HC3,0.0038486825076002
+Tab4 H4.1 HC3,co_tai_nguyen | Log10_Wiki_Articles,p_value,0.7516046501873557
+Tab4 H4.1 HC3,co_tai_nguyen | Log10_Wiki_Articles,R2,0.1329871285613338
+Tab4 H4.1 HC3,co_tai_nguyen | Log10_Wiki_Articles,N,24
+Tab4 H4.1 HC3,co_tai_nguyen | Log10_Wiki_Articles,underpowered,True
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | const,Beta,-0.0113434782608695
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | const,SE_HC3,0.0022764831734998
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | const,p_value,9.63440019127682e-05
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | const,R2,0.1688245360170285
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | const,N,23
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | const,underpowered,True
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | is_latin,Beta,0.0033939066669302
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | is_latin,SE_HC3,0.0036322341273976
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | is_latin,p_value,0.3624716541124506
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | is_latin,R2,0.1688245360170285
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | is_latin,N,23
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | is_latin,underpowered,True
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | Token_Len_vs_Eng,Beta,0.001639190227908
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | Token_Len_vs_Eng,SE_HC3,0.0019625929619737
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | Token_Len_vs_Eng,p_value,0.4145447754919313
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | Token_Len_vs_Eng,R2,0.1688245360170285
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | Token_Len_vs_Eng,N,23
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | Token_Len_vs_Eng,underpowered,True
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | BPE_Overlap_Pct,Beta,-0.0045096364065934
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | BPE_Overlap_Pct,SE_HC3,0.0039040693346554
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | BPE_Overlap_Pct,p_value,0.2631490674840073
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | BPE_Overlap_Pct,R2,0.1688245360170285
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | BPE_Overlap_Pct,N,23
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | BPE_Overlap_Pct,underpowered,True
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | Log10_Wiki_Articles,Beta,-0.0014968123265306
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | Log10_Wiki_Articles,SE_HC3,0.0038479107336059
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | Log10_Wiki_Articles,p_value,0.7018442435353378
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | Log10_Wiki_Articles,R2,0.1688245360170285
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | Log10_Wiki_Articles,N,23
+Tab4 H4.1 HC3,co_tai_nguyen_bo_ceb | Log10_Wiki_Articles,underpowered,True
+Tab4 H4.2 chuyển tự,Chuyển tự Latin,BPE_Overlap_Pct,31.650000000000002
+Tab4 H4.2 chuyển tự,Chuyển tự Latin,Token_Len_vs_Eng,2.9800000000000004
+Tab4 H4.2 chuyển tự,Chuyển tự Latin,BPC_Base,1.3781466666666666
+Tab4 H4.2 chuyển tự,Chuyển tự Latin,BPC_Uniform,1.35389
+Tab4 H4.2 chuyển tự,Chuyển tự Latin,BPC_TIPA,1.3544566666666666
+Tab4 H4.2 chuyển tự,Chuyển tự Latin,Delta_TIPA_minus_Base,-0.02369
+Tab4 H4.2 chuyển tự,Chuyển tự Latin,Delta_Unif_minus_Base,-0.024256666666666666
+Tab4 H4.2 chuyển tự,Chữ gốc (Native),BPE_Overlap_Pct,16.283333333333335
+Tab4 H4.2 chuyển tự,Chữ gốc (Native),Token_Len_vs_Eng,1.4433333333333334
+Tab4 H4.2 chuyển tự,Chữ gốc (Native),BPC_Base,0.5642433333333333
+Tab4 H4.2 chuyển tự,Chữ gốc (Native),BPC_Uniform,0.5482300000000001
+Tab4 H4.2 chuyển tự,Chữ gốc (Native),BPC_TIPA,0.5485866666666667
+Tab4 H4.2 chuyển tự,Chữ gốc (Native),Delta_TIPA_minus_Base,-0.015653333333333335
+Tab4 H4.2 chuyển tự,Chữ gốc (Native),Delta_Unif_minus_Base,-0.01601333333333333
+Tab4 H4.2 chuyển tự,đếm,N tiếng,3
+Tab4 H4.2 chuyển tự,đếm,đảo dấu (delta + -> -),0
+Tab4 H4.2 chuyển tự,đếm,giảm BPC TIPA,0
+Tab4 H4.2 chuyển tự,đếm,delta TIPA - Base cải thiện,3
+Tab4 H5,Toàn bộ,N,24
+Tab4 H5,Toàn bộ,Norm_TIPA_x1,4.675041666666666
+Tab4 H5,Toàn bộ,BPC_Base,1.2988233333333337
+Tab4 H5,Toàn bộ,BPC_TIPA_x025,1.2897816666666666
+Tab4 H5,Toàn bộ,BPC_TIPA_x050,1.28061875
+Tab4 H5,Toàn bộ,BPC_TIPA_x100,1.2880458333333333
+Tab4 H5,Toàn bộ,BPC_TIPA_x150,1.3255858333333335
+Tab4 H5,Toàn bộ,BPC_TIPA_x200,1.3777154166666665
+Tab4 H5,Toàn bộ,BPC_Uniform_NM,1.3028816666666667
+Tab4 H5,Toàn bộ,Delta_UnifNM_minus_TIPA,0.014833750000000001
+Tab4 H5,Cùng chữ,N,15
+Tab4 H5,Cùng chữ,Norm_TIPA_x1,4.680866666666668
+Tab4 H5,Cùng chữ,BPC_Base,1.7268266666666667
+Tab4 H5,Cùng chữ,BPC_TIPA_x025,1.7164753333333331
+Tab4 H5,Cùng chữ,BPC_TIPA_x050,1.706226
+Tab4 H5,Cùng chữ,BPC_TIPA_x100,1.716252
+Tab4 H5,Cùng chữ,BPC_TIPA_x150,1.7643026666666666
+Tab4 H5,Cùng chữ,BPC_TIPA_x200,1.8286173333333335
+Tab4 H5,Cùng chữ,BPC_Uniform_NM,1.7367793333333335
+Tab4 H5,Cùng chữ,Delta_UnifNM_minus_TIPA,0.020525333333333333
+Tab4 H5,Khác chữ,N,9
+Tab4 H5,Khác chữ,Norm_TIPA_x1,4.665333333333333
+Tab4 H5,Khác chữ,BPC_Base,0.5854844444444445
+Tab4 H5,Khác chữ,BPC_TIPA_x025,0.5786255555555555
+Tab4 H5,Khác chữ,BPC_TIPA_x050,0.5712733333333334
+Tab4 H5,Khác chữ,BPC_TIPA_x100,0.5743688888888889
+Tab4 H5,Khác chữ,BPC_TIPA_x150,0.5943911111111111
+Tab4 H5,Khác chữ,BPC_TIPA_x200,0.6262122222222222
+Tab4 H5,Khác chữ,BPC_Uniform_NM,0.5797188888888889
+Tab4 H5,Khác chữ,Delta_UnifNM_minus_TIPA,0.005347777777777778
+Tab4/5 H5 Wilcoxon TIPA vs Unif-NM,TIPA vs Unif-NM,N,24
+Tab4/5 H5 Wilcoxon TIPA vs Unif-NM,TIPA vs Unif-NM,Mean_TIPA_minus_UnifNM,-0.0148358333333333
+Tab4/5 H5 Wilcoxon TIPA vs Unif-NM,TIPA vs Unif-NM,Wilcoxon_p,2.384185791015625e-07

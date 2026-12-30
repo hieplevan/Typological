@@ -1,0 +1,6 @@
+So_sanh,N,N_Scripts,Mean,CI90_Low,CI90_High,CI90_Low_Cluster,CI90_High_Cluster,Trong_bien_0005,A_khong_hon_B_0005
+TIPA - Uniform,24,11,0.00148,-0.0005,0.00349,-0.00015,0.00276,True,True
+TIPA - Random5_PerTarget,24,11,-0.00322,-0.00647,-0.00028,-0.0042,-0.00094,True,True
+TIPA - Top5Uniform,24,11,-0.00041,-0.00101,0.00014,-0.00069,0.00043,True,True
+Top5Uniform - Uniform,24,11,0.00189,0.00022,0.00367,-0.00017,0.00281,True,True
+"TC3 chỉ mô tả: TIPA - Uniform, pool 16 adapter (không phải 31)",13,7,0.00239,-0.0024,0.00687,-0.00121,0.00596,False,True

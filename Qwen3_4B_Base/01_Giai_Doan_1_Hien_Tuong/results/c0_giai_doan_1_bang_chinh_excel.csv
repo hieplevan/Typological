@@ -1,0 +1,11 @@
+Bài kiểm tra & Nhóm ngôn ngữ,Chỉ số đo,Base (Gốc),Single (1 nguồn),Uniform (Đều),TIPA (URIEL),TIPA - Base,TIPA - Uniform
+Test 1 — FLORES-200+ (Toàn bộ 24 tiếng),Mean BPC (↓),1.7063,1.7657,1.6897,1.6895,-0.0167,-0.0001
+Test 1 — Nhóm Cùng chữ viết (15 tiếng),Mean BPC (↓),2.3165,2.3977,2.2891,2.2882,-0.0283,-0.0009
+Test 1 — Nhóm Khác chữ viết (9 tiếng),Mean BPC (↓),0.6892,0.7124,0.6906,0.6917,0.0025,0.0011
+Test 1 — Văn bản dài NTREX-128,Doc BPC (↓),1.2197,1.2627,1.2207,1.2216,0.0018,0.0009
+Test 2 — Phân loại chủ đề SIB-200,Accuracy % (↑),71.9083,70.9074,71.8874,71.7378,-0.1704,-0.1496
+Test 2 — Độ tự tin đáp án đúng SIB-200,Gold Prob % (↑),58.6078,56.93,58.0174,57.8213,-0.7865,-0.1961
+Test 2 — Đọc hiểu đoạn văn Belebele,Accuracy % (↑),51.72,49.3548,50.1686,49.941,-1.779,-0.2276
+Test 3 — Dịch: Tiếng hiếm → Tiếng Anh,chrF++ (↑),47.6858,47.0923,47.0603,47.315,-0.3708,0.2548
+Test 3 — Dịch: Tiếng Anh → Tiếng hiếm,chrF++ (↑),26.0664,25.9386,25.9633,25.8256,-0.2408,-0.1377
+Test 3 — Tỷ lệ lặp từ chiều Anh → Hiếm,Rep-4% (↓),22.3374,22.6645,22.1868,22.8387,0.5013,0.6519

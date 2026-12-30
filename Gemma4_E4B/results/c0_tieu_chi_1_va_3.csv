@@ -1,0 +1,5 @@
+Tieu_chi,So_sanh,Mean,CI90_Low,CI90_High
+Tiêu chí 1 (N=24),TIPA(17) - Base,-0.01078,-0.01407,-0.00759
+Tiêu chí 1 (N=24),TIPA(17) - Uniform(17),0.00148,-0.0005,0.00349
+Tiêu chí 1 (N=24),TIPA(17) - Random5(17),-0.00231,-0.00463,-0.00024
+"Tiêu chí 3: Có họ gần, 0% trùng train (N=13)","TIPA - Uniform, pool 16 adapter (Sheet: pool 31)",0.00239,-0.0024,0.00687
