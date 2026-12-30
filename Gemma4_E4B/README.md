@@ -19,14 +19,16 @@ Mã H ở mục này là của kế hoạch viết lại ngày 30/12. Luật: `d
 
 Pilot: 24 ngôn ngữ đích, 10 nguồn, 50 câu, BPC theo byte; hiệu BPC âm nghĩa là vế đầu tốt hơn. CI 90% bootstrap theo cụm chữ viết. δ = 0.005 (đề xuất).
 
+Merge: ΔW = Σ wᵢ·ΔWᵢ (trung bình có trọng số của nhiều LoRA). Best single: một adapter tốt nhất, chọn trên dev.
+
 | Phép so | Gemma-4 E4B |
 |---|---|
-| C0.1 URIEL − chia đều | +0.0015 [-0.0001; +0.0028] |
-| C0.1 URIEL − ngẫu nhiên | -0.0031 [-0.0039; -0.0007] |
-| H3 top-5 − gộp tất cả | +0.0019 [-0.0002; +0.0028] |
-| H3 như trên, cùng norm | -0.0137 [-0.0170; -0.0045] |
-| H3 top-5 − ngẫu nhiên, cùng norm | -0.0027 [-0.0035; -0.0006] |
-| H4 gộp top-5 − adapter đơn tốt nhất (w=1) | -0.0279 [-0.0338; -0.0142] |
-| H4 như trên, cùng norm (báo thêm) | +0.0456 [+0.0199; +0.0560] |
+| C0.1 URIEL − Uniform | +0.0015 [-0.0001; +0.0028] |
+| C0.1 URIEL − Random | -0.0031 [-0.0039; -0.0007] |
+| H3 Top-5 − Uniform (all) | +0.0019 [-0.0002; +0.0028] |
+| H3 Top-5 − Uniform (all), cùng ‖ΔW‖ | -0.0137 [-0.0170; -0.0045] |
+| H3 Top-5 − Random top-5, cùng ‖ΔW‖ | -0.0027 [-0.0035; -0.0006] |
+| H4 Merge top-5 − Best single (w=1) | -0.0279 [-0.0338; -0.0142] |
+| H4 Merge top-5 − Best single, cùng ‖ΔW‖ (báo thêm) | +0.0456 [+0.0199; +0.0560] |
 
-Nhãn (đã chốt 2026-12-30): **H3 Chưa kết luận** (chênh gốc nhỏ hơn δ, không có gì để giải thích) · **H4 Bác bỏ ở w=1** (chỉnh cùng norm thì đảo chiều).
+Nhãn (đã chốt 2026-12-30): **H3 Chưa kết luận** (chênh gốc nhỏ hơn δ, không có gì để giải thích) · **H4 Bác bỏ ở w=1** (sau Norm Matching (cùng ‖ΔW‖) thì đảo chiều).
