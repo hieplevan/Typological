@@ -19,3 +19,21 @@ Không có `H2_Tranh_Chap_Neuron_MLP` và `H4_Dut_Gay_6_Tang_Cuoi_CKA` vì pilot
 
 **Giới hạn đã biết:** bản dịch cắt ở 96 token (ảnh hưởng H3); chuyển tự H4.2 mới có 3/11 tiếng Ấn;
 chưa có pool 31. `sheet_ket_qua.csv` và `run_meta.json` nằm ở `results/`.
+
+## H3, H4, C0.1 đo bổ sung (30/12)
+
+Mã H ở mục này là của kế hoạch viết lại ngày 30/12. Luật: `docs/h3_h4_c01_spec.md`. File: `results/h3_4_c01_per_lang.csv`, `results/h3_4_c01_summary.csv`. Code: cell cuối notebook pilot (thêm sau lần chạy, nên không kèm output).
+
+Pilot: 24 ngôn ngữ đích, 10 nguồn, 50 câu, BPC theo byte; hiệu BPC âm nghĩa là vế đầu tốt hơn. CI 90% bootstrap theo cụm chữ viết. δ = 0.005 (đề xuất).
+
+| Phép so | Qwen3-4B |
+|---|---|
+| C0.1 URIEL − chia đều | -0.0001 [-0.0012; +0.0012] |
+| C0.1 URIEL − ngẫu nhiên | -0.0042 [-0.0053; -0.0007] |
+| H3 top-5 − gộp tất cả | +0.0002 [-0.0008; +0.0011] |
+| H3 như trên, cùng norm | -0.0045 [-0.0065; -0.0037] |
+| H3 top-5 − ngẫu nhiên, cùng norm | -0.0038 [-0.0047; -0.0012] |
+| H4 gộp top-5 − adapter đơn tốt nhất (w=1) | -0.0064 [-0.0078; -0.0027] |
+| H4 như trên, cùng norm (báo thêm) | +0.0193 [+0.0154; +0.0220] |
+
+Nhãn (đã chốt 2026-12-30): **H3 Chưa kết luận** (chênh gốc nhỏ hơn δ, không có gì để giải thích) · **H4 Bác bỏ ở w=1** (chỉnh cùng norm thì đảo chiều).

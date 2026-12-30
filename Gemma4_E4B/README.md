@@ -12,3 +12,21 @@ Pool 16 adapter = 10 donor + 6 adapter của ngôn ngữ đích. **Không so nga
 
 **Giới hạn:** chưa có pool 31; chuyển tự mới có 3/11 tiếng Ấn; chưa có ma trận nguồn đơn w=0.5.
 Mã H trong tên file là mã cũ (H1–H5), không phải H1–H4 của kế hoạch viết lại ngày 30/12.
+
+## H3, H4, C0.1 đo bổ sung (30/12)
+
+Mã H ở mục này là của kế hoạch viết lại ngày 30/12. Luật: `docs/h3_h4_c01_spec.md`. File: `results/h3_4_c01_per_lang.csv`, `results/h3_4_c01_summary.csv`. Code: cell cuối notebook pilot (thêm sau lần chạy, nên không kèm output).
+
+Pilot: 24 ngôn ngữ đích, 10 nguồn, 50 câu, BPC theo byte; hiệu BPC âm nghĩa là vế đầu tốt hơn. CI 90% bootstrap theo cụm chữ viết. δ = 0.005 (đề xuất).
+
+| Phép so | Gemma-4 E4B |
+|---|---|
+| C0.1 URIEL − chia đều | +0.0015 [-0.0001; +0.0028] |
+| C0.1 URIEL − ngẫu nhiên | -0.0031 [-0.0039; -0.0007] |
+| H3 top-5 − gộp tất cả | +0.0019 [-0.0002; +0.0028] |
+| H3 như trên, cùng norm | -0.0137 [-0.0170; -0.0045] |
+| H3 top-5 − ngẫu nhiên, cùng norm | -0.0027 [-0.0035; -0.0006] |
+| H4 gộp top-5 − adapter đơn tốt nhất (w=1) | -0.0279 [-0.0338; -0.0142] |
+| H4 như trên, cùng norm (báo thêm) | +0.0456 [+0.0199; +0.0560] |
+
+Nhãn (đã chốt 2026-12-30): **H3 Chưa kết luận** (chênh gốc nhỏ hơn δ, không có gì để giải thích) · **H4 Bác bỏ ở w=1** (chỉnh cùng norm thì đảo chiều).
